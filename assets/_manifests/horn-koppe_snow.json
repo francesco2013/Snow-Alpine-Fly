@@ -1,0 +1,98 @@
+{
+  "hdri": {
+    "16k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/16k%2B/horn-koppe_snow_16k.exr",
+        "md5": "f16425c86bfa0f07bec20a28e4e9b17c",
+        "size": 1223557582
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/16k%2B/horn-koppe_snow_16k.hdr",
+        "md5": "07e557c4ff21bfc0f1a81efd916e717f",
+        "size": 374554749
+      }
+    },
+    "24k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/16k%2B/horn-koppe_snow_24k.exr",
+        "md5": "ceb0a76b862b38c3d464a2881aafeefe",
+        "size": 2797212493
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/16k%2B/horn-koppe_snow_24k.hdr",
+        "md5": "dd30908f62f163cdf2f2e8de654cfa66",
+        "size": 842494987
+      }
+    },
+    "29k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/16k%2B/horn-koppe_snow_29k.exr",
+        "md5": "20a4493621f01f61cba9e22e64679259",
+        "size": 4144595702
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/16k%2B/horn-koppe_snow_29k.hdr",
+        "md5": "bafd9c24936c0f613777a4b2a1fdf5f7",
+        "size": 1235388047
+      }
+    },
+    "1k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/1k/horn-koppe_snow_1k.exr",
+        "md5": "15b5a674eea571f44cfa932336729ce7",
+        "size": 5620656
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/horn-koppe_snow_1k.hdr",
+        "md5": "3770559947f6bdccac1f23b069dcb659",
+        "size": 1298435
+      }
+    },
+    "2k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/2k/horn-koppe_snow_2k.exr",
+        "md5": "e733aed47971e5cc7a45fce1e22a6086",
+        "size": 20853064
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/horn-koppe_snow_2k.hdr",
+        "md5": "b6f03a086dabf6e3f2d7c8ba351555d5",
+        "size": 5250240
+      }
+    },
+    "4k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/4k/horn-koppe_snow_4k.exr",
+        "md5": "27e074a76d03558dfb0ff9164fab5413",
+        "size": 80105922
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/horn-koppe_snow_4k.hdr",
+        "md5": "04f68f6b765e6f940fabbc4820690f8a",
+        "size": 22615821
+      }
+    },
+    "8k": {
+      "exr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/8k/horn-koppe_snow_8k.exr",
+        "md5": "bd0a3735e2f9462680db0cfcae291575",
+        "size": 316985627
+      },
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/8k/horn-koppe_snow_8k.hdr",
+        "md5": "cda5627bdc0c7f13cd4e12ba251b462c",
+        "size": 96826088
+      }
+    }
+  },
+  "colorchart": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Color%20Charts/horn-koppe_snow.zip",
+    "md5": "7f5da8ea5616983a266c704daebb414b",
+    "size": 149648053
+  },
+  "tonemapped": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/horn-koppe_snow.jpg",
+    "md5": "ead6f62b31e7933aa92bc0d056aa3d8d",
+    "size": 33095963
+  }
+}

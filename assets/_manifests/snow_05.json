@@ -1,0 +1,1056 @@
+{
+  "Diffuse": {
+    "8k": {
+      "jpg": {
+        "size": 27057179,
+        "md5": "7d1b6140b597be7bbf1a0a1300b85dcc",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_diff_8k.jpg"
+      },
+      "png": {
+        "size": 104362107,
+        "md5": "08f4b4461e8989f60acccac81ab8e740",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/snow_05/snow_05_diff_8k.png"
+      },
+      "exr": {
+        "size": 66143035,
+        "md5": "fdf13a0a19e7dbac65cda3ded8f75591",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/8k/snow_05/snow_05_diff_8k.exr"
+      }
+    },
+    "4k": {
+      "jpg": {
+        "size": 8057942,
+        "md5": "ca78294bc2f95f2349d5626f595e54c4",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_diff_4k.jpg"
+      },
+      "png": {
+        "size": 28634900,
+        "md5": "b07af52511a28fc878c5686bdfb4e612",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_05/snow_05_diff_4k.png"
+      },
+      "exr": {
+        "size": 18611439,
+        "md5": "122b9ab20bcbf7f90f019c822b194ccd",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/snow_05/snow_05_diff_4k.exr"
+      }
+    },
+    "2k": {
+      "jpg": {
+        "size": 2264231,
+        "md5": "f08715caec1797ffc446ea1e30ceac67",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_diff_2k.jpg"
+      },
+      "png": {
+        "size": 7668974,
+        "md5": "c94af5afbf597b9255eedace18921620",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_05/snow_05_diff_2k.png"
+      },
+      "exr": {
+        "size": 5192169,
+        "md5": "c2377fa04666b6c17851e71a2d11a0e2",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/2k/snow_05/snow_05_diff_2k.exr"
+      }
+    },
+    "1k": {
+      "jpg": {
+        "size": 606874,
+        "md5": "b3b4e64bbc54c7877aa888cc9553a56b",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_diff_1k.jpg"
+      },
+      "png": {
+        "size": 1991157,
+        "md5": "94fc3eb31678076c9d0bab47c119a6a5",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_05/snow_05_diff_1k.png"
+      },
+      "exr": {
+        "size": 1423402,
+        "md5": "eababd77d2795d909020ed3cd12d85ca",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/snow_05/snow_05_diff_1k.exr"
+      }
+    }
+  },
+  "translucent": {
+    "8k": {
+      "jpg": {
+        "size": 5940514,
+        "md5": "d7dca040fcd18e1ba221aa4715ed2d93",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_translucent_8k.jpg"
+      },
+      "png": {
+        "size": 21635905,
+        "md5": "f24de655d749a51e2677157b4d388fe7",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/snow_05/snow_05_translucent_8k.png"
+      },
+      "exr": {
+        "size": 30126582,
+        "md5": "6735bda485543b590a7c777621306809",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/8k/snow_05/snow_05_translucent_8k.exr"
+      }
+    },
+    "4k": {
+      "jpg": {
+        "size": 2413093,
+        "md5": "b23ced54d7339bbb7bca14560621405c",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_translucent_4k.jpg"
+      },
+      "png": {
+        "size": 6586039,
+        "md5": "e7597dce3876c246b6979f949c085dee",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_05/snow_05_translucent_4k.png"
+      },
+      "exr": {
+        "size": 10071891,
+        "md5": "69b99aa12a9c73c101ad781e9828041a",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/snow_05/snow_05_translucent_4k.exr"
+      }
+    },
+    "2k": {
+      "jpg": {
+        "size": 918245,
+        "md5": "15122e07ba2ca09cc80c82a171693921",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_translucent_2k.jpg"
+      },
+      "png": {
+        "size": 1980536,
+        "md5": "7aa0c45a3ab8527451d8eb8053ddaed7",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_05/snow_05_translucent_2k.png"
+      },
+      "exr": {
+        "size": 2980547,
+        "md5": "b73b031463e34a94d395adb77fce6bbf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/2k/snow_05/snow_05_translucent_2k.exr"
+      }
+    },
+    "1k": {
+      "jpg": {
+        "size": 316623,
+        "md5": "d5e7276f0ccda157e48da5f2805d9adc",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_translucent_1k.jpg"
+      },
+      "png": {
+        "size": 568940,
+        "md5": "ff1cbb458956100d725cf0edefb48f1d",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_05/snow_05_translucent_1k.png"
+      },
+      "exr": {
+        "size": 887904,
+        "md5": "74537327fc2102b57d3e582fd15c04f5",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/snow_05/snow_05_translucent_1k.exr"
+      }
+    }
+  },
+  "nor_dx": {
+    "8k": {
+      "jpg": {
+        "size": 88173728,
+        "md5": "66f480edbe43ba8627183b22883312a9",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_nor_dx_8k.jpg"
+      },
+      "png": {
+        "size": 149847311,
+        "md5": "dcd5920d44d87293ebc46696923f5b0d",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/snow_05/snow_05_nor_dx_8k.png"
+      },
+      "exr": {
+        "size": 163887646,
+        "md5": "264643c29006c0eac4a9bc0b6e3a0021",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/8k/snow_05/snow_05_nor_dx_8k.exr"
+      }
+    },
+    "4k": {
+      "jpg": {
+        "size": 22342661,
+        "md5": "40ac249567bd113e9b924219dd104ded",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_nor_dx_4k.jpg"
+      },
+      "png": {
+        "size": 38572590,
+        "md5": "74e305bc04b298065a242bc9172b0b3a",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_05/snow_05_nor_dx_4k.png"
+      },
+      "exr": {
+        "size": 41212475,
+        "md5": "b7487ebda6261b3cd091c3c3ad3e96fa",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/snow_05/snow_05_nor_dx_4k.exr"
+      }
+    },
+    "2k": {
+      "jpg": {
+        "size": 5724838,
+        "md5": "40c62754aed9045b72df2f094a93d9d9",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_nor_dx_2k.jpg"
+      },
+      "png": {
+        "size": 9826902,
+        "md5": "b6c82d496578b7acf0981cf28a4f3c8a",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_05/snow_05_nor_dx_2k.png"
+      },
+      "exr": {
+        "size": 10383467,
+        "md5": "53d93ae41d7578af5acd332b2a093174",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/2k/snow_05/snow_05_nor_dx_2k.exr"
+      }
+    },
+    "1k": {
+      "jpg": {
+        "size": 1351976,
+        "md5": "8acc33e4aa8556b1cbda16102e30914c",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_nor_dx_1k.jpg"
+      },
+      "png": {
+        "size": 2391502,
+        "md5": "4b80073a192d7d16b803d630924537da",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_05/snow_05_nor_dx_1k.png"
+      },
+      "exr": {
+        "size": 2533238,
+        "md5": "2bcd84d19ac5632e4883d2a6e8110d4a",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/snow_05/snow_05_nor_dx_1k.exr"
+      }
+    }
+  },
+  "nor_gl": {
+    "8k": {
+      "jpg": {
+        "size": 86497668,
+        "md5": "9229fe3a4a1926b9b105e9682dd22684",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_nor_gl_8k.jpg"
+      },
+      "png": {
+        "size": 149823012,
+        "md5": "b5979a33298cb25f19d3eaddad86468b",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/snow_05/snow_05_nor_gl_8k.png"
+      },
+      "exr": {
+        "size": 160449462,
+        "md5": "6ce58deccda57fcc2da347a5bb756521",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/8k/snow_05/snow_05_nor_gl_8k.exr"
+      }
+    },
+    "4k": {
+      "jpg": {
+        "size": 21952869,
+        "md5": "e473198e270a35dd203a8a7f25fae08b",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_nor_gl_4k.jpg"
+      },
+      "png": {
+        "size": 38578963,
+        "md5": "539b46dacccf3d9919b497dadc55c505",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_05/snow_05_nor_gl_4k.png"
+      },
+      "exr": {
+        "size": 39894555,
+        "md5": "9f5e45f6d3b825771d224911013e5432",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/snow_05/snow_05_nor_gl_4k.exr"
+      }
+    },
+    "2k": {
+      "jpg": {
+        "size": 5633003,
+        "md5": "3dd5e8a904afb161ea3c5135b20119f2",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_nor_gl_2k.jpg"
+      },
+      "png": {
+        "size": 9827957,
+        "md5": "2bc3f0e87922508f421dc82d8603620c",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_05/snow_05_nor_gl_2k.png"
+      },
+      "exr": {
+        "size": 10013753,
+        "md5": "8cd4bdda09de7a1c652a2bde65776595",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/2k/snow_05/snow_05_nor_gl_2k.exr"
+      }
+    },
+    "1k": {
+      "jpg": {
+        "size": 1327651,
+        "md5": "e6cb43d5eecbd63a72bef8aea4790fe0",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_nor_gl_1k.jpg"
+      },
+      "png": {
+        "size": 2391892,
+        "md5": "58f9cf195ee03fd285ad83996981a6e7",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_05/snow_05_nor_gl_1k.png"
+      },
+      "exr": {
+        "size": 2427071,
+        "md5": "886836c0f79150e1d10ff32da7fd76a5",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/snow_05/snow_05_nor_gl_1k.exr"
+      }
+    }
+  },
+  "blend": {
+    "8k": {
+      "blend": {
+        "size": 277598,
+        "md5": "4292ab6b681adb54e93a735f4af54897",
+        "include": {
+          "textures/snow_05_diff_8k.jpg": {
+            "size": 27057179,
+            "md5": "7d1b6140b597be7bbf1a0a1300b85dcc",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_diff_8k.jpg"
+          },
+          "textures/snow_05_rough_8k.jpg": {
+            "size": 2387530,
+            "md5": "e2b255a5c3d1ab4eb57fa69fe801033f",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_rough_8k.jpg"
+          },
+          "textures/snow_05_nor_gl_8k.exr": {
+            "size": 160449462,
+            "md5": "6ce58deccda57fcc2da347a5bb756521",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/8k/snow_05/snow_05_nor_gl_8k.exr"
+          },
+          "textures/snow_05_disp_8k.png": {
+            "size": 84789428,
+            "md5": "da6f24ed257d9142e605f8997558bee3",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/snow_05/snow_05_disp_8k.png"
+          }
+        },
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/blend/8k/snow_05/snow_05_8k.blend"
+      }
+    },
+    "4k": {
+      "blend": {
+        "size": 277678,
+        "md5": "a490f6aae4967d77d3e9707054466811",
+        "include": {
+          "textures/snow_05_disp_4k.png": {
+            "size": 28743489,
+            "md5": "e64c2a3e4a3e733307c96f678d088615",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_05/snow_05_disp_4k.png"
+          },
+          "textures/snow_05_nor_gl_4k.exr": {
+            "size": 39894555,
+            "md5": "9f5e45f6d3b825771d224911013e5432",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/snow_05/snow_05_nor_gl_4k.exr"
+          },
+          "textures/snow_05_rough_4k.jpg": {
+            "size": 636560,
+            "md5": "7df4ed0f40a83989709034a9c79f864a",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_rough_4k.jpg"
+          },
+          "textures/snow_05_diff_4k.jpg": {
+            "size": 8057942,
+            "md5": "ca78294bc2f95f2349d5626f595e54c4",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_diff_4k.jpg"
+          }
+        },
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/blend/4k/snow_05/snow_05_4k.blend"
+      }
+    },
+    "2k": {
+      "blend": {
+        "size": 277497,
+        "md5": "772f978f883111d23e91a63b6ce8d8e8",
+        "include": {
+          "textures/snow_05_nor_gl_2k.exr": {
+            "size": 10013753,
+            "md5": "8cd4bdda09de7a1c652a2bde65776595",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/2k/snow_05/snow_05_nor_gl_2k.exr"
+          },
+          "textures/snow_05_diff_2k.jpg": {
+            "size": 2264231,
+            "md5": "f08715caec1797ffc446ea1e30ceac67",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_diff_2k.jpg"
+          },
+          "textures/snow_05_disp_2k.png": {
+            "size": 7566317,
+            "md5": "98d9fde049d460ee53bed906f11bb50f",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_05/snow_05_disp_2k.png"
+          },
+          "textures/snow_05_rough_2k.jpg": {
+            "size": 166326,
+            "md5": "3b75a70342d4214472c043e258ccf1c6",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_rough_2k.jpg"
+          }
+        },
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/blend/2k/snow_05/snow_05_2k.blend"
+      }
+    },
+    "1k": {
+      "blend": {
+        "size": 277701,
+        "md5": "2cc50f2bb90f8adee8962220deaa2ca2",
+        "include": {
+          "textures/snow_05_disp_1k.png": {
+            "size": 1995212,
+            "md5": "1bc5ac666768b77ae5b3c3aac2390113",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_05/snow_05_disp_1k.png"
+          },
+          "textures/snow_05_diff_1k.jpg": {
+            "size": 606874,
+            "md5": "b3b4e64bbc54c7877aa888cc9553a56b",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_diff_1k.jpg"
+          },
+          "textures/snow_05_nor_gl_1k.exr": {
+            "size": 2427071,
+            "md5": "886836c0f79150e1d10ff32da7fd76a5",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/snow_05/snow_05_nor_gl_1k.exr"
+          },
+          "textures/snow_05_rough_1k.jpg": {
+            "size": 43918,
+            "md5": "c713002dc0478f74e1a53fff74bddad8",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_rough_1k.jpg"
+          }
+        },
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/blend/1k/snow_05/snow_05_1k.blend"
+      }
+    }
+  },
+  "gltf": {
+    "8k": {
+      "gltf": {
+        "size": 3503,
+        "md5": "d725fd9b74460beab747867cd008ecbf",
+        "include": {
+          "textures/snow_05_nor_gl_8k.jpg": {
+            "size": 86497668,
+            "md5": "9229fe3a4a1926b9b105e9682dd22684",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_nor_gl_8k.jpg"
+          },
+          "textures/snow_05_diff_8k.jpg": {
+            "size": 27057179,
+            "md5": "7d1b6140b597be7bbf1a0a1300b85dcc",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_diff_8k.jpg"
+          },
+          "textures/snow_05_rough_8k.jpg": {
+            "size": 2387530,
+            "md5": "e2b255a5c3d1ab4eb57fa69fe801033f",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_rough_8k.jpg"
+          },
+          "snow_05.bin": {
+            "size": 2369076,
+            "md5": "c73670267428346be73440da381e9717",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/gltf/8k/snow_05/snow_05.bin"
+          }
+        },
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/gltf/8k/snow_05/snow_05_8k.gltf"
+      }
+    },
+    "4k": {
+      "gltf": {
+        "size": 3503,
+        "md5": "9b1a3422d6e38cea0dbc195e1d263871",
+        "include": {
+          "snow_05.bin": {
+            "size": 2369076,
+            "md5": "c73670267428346be73440da381e9717",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/gltf/8k/snow_05/snow_05.bin"
+          },
+          "textures/snow_05_rough_4k.jpg": {
+            "size": 636560,
+            "md5": "7df4ed0f40a83989709034a9c79f864a",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_rough_4k.jpg"
+          },
+          "textures/snow_05_diff_4k.jpg": {
+            "size": 8057942,
+            "md5": "ca78294bc2f95f2349d5626f595e54c4",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_diff_4k.jpg"
+          },
+          "textures/snow_05_nor_gl_4k.jpg": {
+            "size": 21952869,
+            "md5": "e473198e270a35dd203a8a7f25fae08b",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_nor_gl_4k.jpg"
+          }
+        },
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/gltf/4k/snow_05/snow_05_4k.gltf"
+      }
+    },
+    "2k": {
+      "gltf": {
+        "size": 3503,
+        "md5": "c672e697db073ce2dc2ba85b25e03b4b",
+        "include": {
+          "textures/snow_05_nor_gl_2k.jpg": {
+            "size": 5633003,
+            "md5": "3dd5e8a904afb161ea3c5135b20119f2",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_nor_gl_2k.jpg"
+          },
+          "snow_05.bin": {
+            "size": 2369076,
+            "md5": "c73670267428346be73440da381e9717",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/gltf/8k/snow_05/snow_05.bin"
+          },
+          "textures/snow_05_diff_2k.jpg": {
+            "size": 2264231,
+            "md5": "f08715caec1797ffc446ea1e30ceac67",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_diff_2k.jpg"
+          },
+          "textures/snow_05_rough_2k.jpg": {
+            "size": 166326,
+            "md5": "3b75a70342d4214472c043e258ccf1c6",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_rough_2k.jpg"
+          }
+        },
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/gltf/2k/snow_05/snow_05_2k.gltf"
+      }
+    },
+    "1k": {
+      "gltf": {
+        "size": 3503,
+        "md5": "f5c72b08e97a3727945cfb9a6fd5e144",
+        "include": {
+          "textures/snow_05_diff_1k.jpg": {
+            "size": 606874,
+            "md5": "b3b4e64bbc54c7877aa888cc9553a56b",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_diff_1k.jpg"
+          },
+          "snow_05.bin": {
+            "size": 2369076,
+            "md5": "c73670267428346be73440da381e9717",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/gltf/8k/snow_05/snow_05.bin"
+          },
+          "textures/snow_05_rough_1k.jpg": {
+            "size": 43918,
+            "md5": "c713002dc0478f74e1a53fff74bddad8",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_rough_1k.jpg"
+          },
+          "textures/snow_05_nor_gl_1k.jpg": {
+            "size": 1327651,
+            "md5": "e6cb43d5eecbd63a72bef8aea4790fe0",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_nor_gl_1k.jpg"
+          }
+        },
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/gltf/1k/snow_05/snow_05_1k.gltf"
+      }
+    }
+  },
+  "Bump": {
+    "8k": {
+      "jpg": {
+        "size": 27376159,
+        "md5": "a29180de0dcef3ae29337066de57d91d",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_bump_8k.jpg"
+      },
+      "png": {
+        "size": 41171059,
+        "md5": "d86ac76116b701a6dbdaaefaea68bc14",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/snow_05/snow_05_bump_8k.png"
+      },
+      "exr": {
+        "size": 72259818,
+        "md5": "fd64ba7e7d4abc29bcfbff308c9c3b62",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/8k/snow_05/snow_05_bump_8k.exr"
+      }
+    },
+    "4k": {
+      "jpg": {
+        "size": 7167804,
+        "md5": "dd1e982b0399aa4b9ce02191993a730b",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_bump_4k.jpg"
+      },
+      "png": {
+        "size": 15251286,
+        "md5": "f5f63b72d09ec5233675224f9b289c59",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_05/snow_05_bump_4k.png"
+      },
+      "exr": {
+        "size": 19324597,
+        "md5": "fb7ea717bf9b8103458f63bba2823c2f",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/snow_05/snow_05_bump_4k.exr"
+      }
+    },
+    "2k": {
+      "jpg": {
+        "size": 1912568,
+        "md5": "a5c8ad6426a4e47115e58a11a5fd4ead",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_bump_2k.jpg"
+      },
+      "png": {
+        "size": 3876533,
+        "md5": "782b4ebadbdd730a164422415abea233",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_05/snow_05_bump_2k.png"
+      },
+      "exr": {
+        "size": 5033237,
+        "md5": "85102afaa7fae42161b2eab68387fe6d",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/2k/snow_05/snow_05_bump_2k.exr"
+      }
+    },
+    "1k": {
+      "jpg": {
+        "size": 499345,
+        "md5": "26a26cd633f8f1663890c74d453aa200",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_bump_1k.jpg"
+      },
+      "png": {
+        "size": 977801,
+        "md5": "575701471f60f4899fa39730610f12a8",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_05/snow_05_bump_1k.png"
+      },
+      "exr": {
+        "size": 1281047,
+        "md5": "5501236515ede3b7c42d37419c707270",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/snow_05/snow_05_bump_1k.exr"
+      }
+    }
+  },
+  "arm": {
+    "8k": {
+      "jpg": {
+        "size": 11462389,
+        "md5": "f14dc9d07ed5309f2c8830d2ab387eb0",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_arm_8k.jpg"
+      },
+      "png": {
+        "size": 264620910,
+        "md5": "fbd3a119e7cf861d0e1082f2c52bb22b",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/snow_05/snow_05_arm_8k.png"
+      },
+      "exr": {
+        "size": 102536271,
+        "md5": "3aeb8dccba5a1d87b36f41faf838c3d9",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/8k/snow_05/snow_05_arm_8k.exr"
+      }
+    },
+    "4k": {
+      "jpg": {
+        "size": 3738692,
+        "md5": "f0e778c3050c6b2e7c85b3364c236863",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_arm_4k.jpg"
+      },
+      "png": {
+        "size": 68967599,
+        "md5": "f3fc46f9eddca07bb2d2c7d2b1f3e2e6",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_05/snow_05_arm_4k.png"
+      },
+      "exr": {
+        "size": 26504874,
+        "md5": "1a7078a2b91ac608f6377988e1aac19d",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/snow_05/snow_05_arm_4k.exr"
+      }
+    },
+    "2k": {
+      "jpg": {
+        "size": 912820,
+        "md5": "34dc4415946220adcb0a1c7d80ec38c5",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_arm_2k.jpg"
+      },
+      "png": {
+        "size": 17293342,
+        "md5": "1ba2889c8a7572fd4d614a132c2dcf2f",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_05/snow_05_arm_2k.png"
+      },
+      "exr": {
+        "size": 6564237,
+        "md5": "a6f4a9259c1ea8d7a668fdc7ef44924c",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/2k/snow_05/snow_05_arm_2k.exr"
+      }
+    },
+    "1k": {
+      "jpg": {
+        "size": 211691,
+        "md5": "7edaa40cd65fd27e8dd50e1b2deab7e9",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_arm_1k.jpg"
+      },
+      "png": {
+        "size": 4319738,
+        "md5": "2c02ee0b08b8bb680eed76ff56944ec0",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_05/snow_05_arm_1k.png"
+      },
+      "exr": {
+        "size": 1612543,
+        "md5": "835fec02beafbdc37421861eada02e8d",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/snow_05/snow_05_arm_1k.exr"
+      }
+    }
+  },
+  "AO": {
+    "8k": {
+      "jpg": {
+        "size": 35810258,
+        "md5": "03a2ff2b35c2f34927c4ee7565159047",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_ao_8k.jpg"
+      },
+      "png": {
+        "size": 197645056,
+        "md5": "307bfafe3b13a56294771c924e76746c",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/snow_05/snow_05_ao_8k.png"
+      },
+      "exr": {
+        "size": 53309541,
+        "md5": "26c6598588829a58521333b01bd21549",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/8k/snow_05/snow_05_ao_8k.exr"
+      }
+    },
+    "4k": {
+      "jpg": {
+        "size": 9212818,
+        "md5": "f5254d02fc98d4ae5e7d8de396f5eb68",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_ao_4k.jpg"
+      },
+      "png": {
+        "size": 38320945,
+        "md5": "fdd0b9443afbf064f48a9611fdce528c",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_05/snow_05_ao_4k.png"
+      },
+      "exr": {
+        "size": 13753873,
+        "md5": "5141533ad3484e3c5fe1e3f93a5189ff",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/snow_05/snow_05_ao_4k.exr"
+      }
+    },
+    "2k": {
+      "jpg": {
+        "size": 2302939,
+        "md5": "b6bd0596b37ab0f7b872df125318f2fd",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_ao_2k.jpg"
+      },
+      "png": {
+        "size": 9596570,
+        "md5": "159b0807d20a371b5b0a2610da21f40b",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_05/snow_05_ao_2k.png"
+      },
+      "exr": {
+        "size": 3477912,
+        "md5": "bce2530ff9b42867d74a9e28480c5295",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/2k/snow_05/snow_05_ao_2k.exr"
+      }
+    },
+    "1k": {
+      "jpg": {
+        "size": 566867,
+        "md5": "37b8bca905eb6ea4c02644b4124b391f",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_ao_1k.jpg"
+      },
+      "png": {
+        "size": 2394998,
+        "md5": "deb5507708d05a3fd82f67fbe9463f2c",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_05/snow_05_ao_1k.png"
+      },
+      "exr": {
+        "size": 878639,
+        "md5": "5245ec4e81a0ca339027d1de7cf7411e",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/snow_05/snow_05_ao_1k.exr"
+      }
+    }
+  },
+  "Displacement": {
+    "8k": {
+      "jpg": {
+        "size": 5282075,
+        "md5": "c9e09c507134646b713efe1e004b6a7b",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_disp_8k.jpg"
+      },
+      "png": {
+        "size": 84789428,
+        "md5": "da6f24ed257d9142e605f8997558bee3",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/snow_05/snow_05_disp_8k.png"
+      },
+      "exr": {
+        "size": 10567666,
+        "md5": "5ff3112cef6d95dc17b4fab073b04f8c",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/8k/snow_05/snow_05_disp_8k.exr"
+      }
+    },
+    "4k": {
+      "jpg": {
+        "size": 1821809,
+        "md5": "6bfb379ca7b2eee44fb3797ceff8c5bf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_disp_4k.jpg"
+      },
+      "png": {
+        "size": 28743489,
+        "md5": "e64c2a3e4a3e733307c96f678d088615",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_05/snow_05_disp_4k.png"
+      },
+      "exr": {
+        "size": 3679935,
+        "md5": "c9f35e7011f3b191bae0db578d9c617d",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/snow_05/snow_05_disp_4k.exr"
+      }
+    },
+    "2k": {
+      "jpg": {
+        "size": 610690,
+        "md5": "00be6a529d190356798e57c9252b376b",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_disp_2k.jpg"
+      },
+      "png": {
+        "size": 7566317,
+        "md5": "98d9fde049d460ee53bed906f11bb50f",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_05/snow_05_disp_2k.png"
+      },
+      "exr": {
+        "size": 1260514,
+        "md5": "1ccf3e2ad0df113b5aca371fbd3f6e89",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/2k/snow_05/snow_05_disp_2k.exr"
+      }
+    },
+    "1k": {
+      "jpg": {
+        "size": 193341,
+        "md5": "4a28f27bb25589ff36c0bdea3fb6ff5c",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_disp_1k.jpg"
+      },
+      "png": {
+        "size": 1995212,
+        "md5": "1bc5ac666768b77ae5b3c3aac2390113",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_05/snow_05_disp_1k.png"
+      },
+      "exr": {
+        "size": 417227,
+        "md5": "2ac4be40e2435b7afb732fc0f840d039",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/snow_05/snow_05_disp_1k.exr"
+      }
+    }
+  },
+  "Rough": {
+    "8k": {
+      "jpg": {
+        "size": 2387530,
+        "md5": "e2b255a5c3d1ab4eb57fa69fe801033f",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_rough_8k.jpg"
+      },
+      "png": {
+        "size": 111278255,
+        "md5": "e7020d6662048b2d5289000a2ea14dae",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/snow_05/snow_05_rough_8k.png"
+      },
+      "exr": {
+        "size": 52539894,
+        "md5": "e424f9ed4e022887c0ec9888472f74cf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/8k/snow_05/snow_05_rough_8k.exr"
+      }
+    },
+    "4k": {
+      "jpg": {
+        "size": 636560,
+        "md5": "7df4ed0f40a83989709034a9c79f864a",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_rough_4k.jpg"
+      },
+      "png": {
+        "size": 25843416,
+        "md5": "fd61f664e8e2632e7fc8b905a9ef3f6b",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_05/snow_05_rough_4k.png"
+      },
+      "exr": {
+        "size": 11605712,
+        "md5": "282f4f8b6ab9207cdb4d470cfd788b46",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/snow_05/snow_05_rough_4k.exr"
+      }
+    },
+    "2k": {
+      "jpg": {
+        "size": 166326,
+        "md5": "3b75a70342d4214472c043e258ccf1c6",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_rough_2k.jpg"
+      },
+      "png": {
+        "size": 6486142,
+        "md5": "23e4fcbeb42b26cf507f6669182aa449",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_05/snow_05_rough_2k.png"
+      },
+      "exr": {
+        "size": 2868608,
+        "md5": "9e6f585ae3561bd1a734662a0462fad5",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/2k/snow_05/snow_05_rough_2k.exr"
+      }
+    },
+    "1k": {
+      "jpg": {
+        "size": 43918,
+        "md5": "c713002dc0478f74e1a53fff74bddad8",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_rough_1k.jpg"
+      },
+      "png": {
+        "size": 1615623,
+        "md5": "542cd963c204d6f9e5dbf5d4b461adc4",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_05/snow_05_rough_1k.png"
+      },
+      "exr": {
+        "size": 713604,
+        "md5": "7e98bdd86c42fac2f41a08239c13368e",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/snow_05/snow_05_rough_1k.exr"
+      }
+    }
+  },
+  "spec": {
+    "8k": {
+      "jpg": {
+        "size": 15579415,
+        "md5": "f3b41fd3ba1466f98c566d4dcc10bfd4",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_spec_8k.jpg"
+      },
+      "png": {
+        "size": 25234921,
+        "md5": "cff949491f8fe27ad86a8c747e99427a",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/snow_05/snow_05_spec_8k.png"
+      },
+      "exr": {
+        "size": 51461227,
+        "md5": "02bdb8415b5eea5092a67e4e3024de61",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/8k/snow_05/snow_05_spec_8k.exr"
+      }
+    },
+    "4k": {
+      "jpg": {
+        "size": 4064669,
+        "md5": "44a3da71009a0d5c01674ae7db8de843",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_spec_4k.jpg"
+      },
+      "png": {
+        "size": 9152050,
+        "md5": "7e674c36b803010d3d50609160a3f9d9",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_05/snow_05_spec_4k.png"
+      },
+      "exr": {
+        "size": 14199842,
+        "md5": "7675736e7c9086d9abe6d677a11c97f8",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/snow_05/snow_05_spec_4k.exr"
+      }
+    },
+    "2k": {
+      "jpg": {
+        "size": 1094183,
+        "md5": "ab400dbc92f2ea641b1ad69b37851a86",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_spec_2k.jpg"
+      },
+      "png": {
+        "size": 2360046,
+        "md5": "19b34f6f2fe6bc76e0a5cde51636848a",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_05/snow_05_spec_2k.png"
+      },
+      "exr": {
+        "size": 3763465,
+        "md5": "fa4c985cdf3df8f0535ee5363198e6cb",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/2k/snow_05/snow_05_spec_2k.exr"
+      }
+    },
+    "1k": {
+      "jpg": {
+        "size": 289421,
+        "md5": "82ef5be1be22d16c8bc356d13cdb18d5",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_spec_1k.jpg"
+      },
+      "png": {
+        "size": 607286,
+        "md5": "2abf0ec289b536fd5294203d92057a55",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_05/snow_05_spec_1k.png"
+      },
+      "exr": {
+        "size": 1023588,
+        "md5": "7942b81b4bf37160beb33f71aaf56e4a",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/snow_05/snow_05_spec_1k.exr"
+      }
+    }
+  },
+  "mtlx": {
+    "8k": {
+      "mtlx": {
+        "size": 4638,
+        "md5": "48b2e84465ca907f7e368b96799e6f1c",
+        "include": {
+          "textures/snow_05_diff_8k.jpg": {
+            "size": 27057179,
+            "md5": "7d1b6140b597be7bbf1a0a1300b85dcc",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_diff_8k.jpg"
+          },
+          "textures/snow_05_rough_8k.jpg": {
+            "size": 2387530,
+            "md5": "e2b255a5c3d1ab4eb57fa69fe801033f",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/snow_05/snow_05_rough_8k.jpg"
+          },
+          "textures/snow_05_nor_gl_8k.exr": {
+            "size": 160449462,
+            "md5": "6ce58deccda57fcc2da347a5bb756521",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/8k/snow_05/snow_05_nor_gl_8k.exr"
+          },
+          "textures/snow_05_disp_8k.png": {
+            "size": 84789428,
+            "md5": "da6f24ed257d9142e605f8997558bee3",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/8k/snow_05/snow_05_disp_8k.png"
+          }
+        },
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/mtlx/8k/snow_05/snow_05_8k.mtlx"
+      }
+    },
+    "4k": {
+      "mtlx": {
+        "size": 4638,
+        "md5": "76623cb35bd07650fc7c522c2005b977",
+        "include": {
+          "textures/snow_05_disp_4k.png": {
+            "size": 28743489,
+            "md5": "e64c2a3e4a3e733307c96f678d088615",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/snow_05/snow_05_disp_4k.png"
+          },
+          "textures/snow_05_nor_gl_4k.exr": {
+            "size": 39894555,
+            "md5": "9f5e45f6d3b825771d224911013e5432",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/snow_05/snow_05_nor_gl_4k.exr"
+          },
+          "textures/snow_05_rough_4k.jpg": {
+            "size": 636560,
+            "md5": "7df4ed0f40a83989709034a9c79f864a",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_rough_4k.jpg"
+          },
+          "textures/snow_05_diff_4k.jpg": {
+            "size": 8057942,
+            "md5": "ca78294bc2f95f2349d5626f595e54c4",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_05/snow_05_diff_4k.jpg"
+          }
+        },
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/mtlx/4k/snow_05/snow_05_4k.mtlx"
+      }
+    },
+    "2k": {
+      "mtlx": {
+        "size": 4638,
+        "md5": "6b47313b086d202a68501619c8b588de",
+        "include": {
+          "textures/snow_05_nor_gl_2k.exr": {
+            "size": 10013753,
+            "md5": "8cd4bdda09de7a1c652a2bde65776595",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/2k/snow_05/snow_05_nor_gl_2k.exr"
+          },
+          "textures/snow_05_diff_2k.jpg": {
+            "size": 2264231,
+            "md5": "f08715caec1797ffc446ea1e30ceac67",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_diff_2k.jpg"
+          },
+          "textures/snow_05_disp_2k.png": {
+            "size": 7566317,
+            "md5": "98d9fde049d460ee53bed906f11bb50f",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_05/snow_05_disp_2k.png"
+          },
+          "textures/snow_05_rough_2k.jpg": {
+            "size": 166326,
+            "md5": "3b75a70342d4214472c043e258ccf1c6",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_05/snow_05_rough_2k.jpg"
+          }
+        },
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/mtlx/2k/snow_05/snow_05_2k.mtlx"
+      }
+    },
+    "1k": {
+      "mtlx": {
+        "size": 4638,
+        "md5": "571b40bbae822fafd98a864a32e3d612",
+        "include": {
+          "textures/snow_05_disp_1k.png": {
+            "size": 1995212,
+            "md5": "1bc5ac666768b77ae5b3c3aac2390113",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/snow_05/snow_05_disp_1k.png"
+          },
+          "textures/snow_05_diff_1k.jpg": {
+            "size": 606874,
+            "md5": "b3b4e64bbc54c7877aa888cc9553a56b",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_diff_1k.jpg"
+          },
+          "textures/snow_05_nor_gl_1k.exr": {
+            "size": 2427071,
+            "md5": "886836c0f79150e1d10ff32da7fd76a5",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/snow_05/snow_05_nor_gl_1k.exr"
+          },
+          "textures/snow_05_rough_1k.jpg": {
+            "size": 43918,
+            "md5": "c713002dc0478f74e1a53fff74bddad8",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_05/snow_05_rough_1k.jpg"
+          }
+        },
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/mtlx/1k/snow_05/snow_05_1k.mtlx"
+      }
+    }
+  }
+}

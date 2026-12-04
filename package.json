@@ -1,0 +1,30 @@
+{
+  "name": "alpine-cinematic-flight",
+  "version": "1.0.0",
+  "description": "A cinematic, real-time Three.js drone flight through a Blender-authored alpine valley.",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node build.mjs",
+    "preview": "node server.js",
+    "serve:dist": "node dist/serve.mjs"
+  },
+  "keywords": [
+    "three.js",
+    "webgl",
+    "alpine",
+    "photoreal",
+    "blender",
+    "cinematic",
+    "drone"
+  ],
+  "author": "ALPINE",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.9"
+  },
+  "private": true
+}

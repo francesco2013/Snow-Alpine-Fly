@@ -1,0 +1,25 @@
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('/usr/local/lib/node_modules/playwright');
+const url = process.argv[2] || 'http://127.0.0.1:4174/alpine.html';
+const browser = await chromium.launch({ headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] });
+const page = await browser.newPage({ viewport: { width: 1200, height: 750 } });
+const reqs = new Map();
+page.on('request', (r) => { const k = r.url().split('/assets/')[1]; if (k) reqs.set(k, (reqs.get(k) || 0) + 1); });
+page.on('requestfailed', (r) => console.log('FAILED', r.url().split('/assets/')[1], r.failure()?.errorText, 'at', Date.now() - t0, 'ms'));
+page.on('requestfinished', (r) => { const k = r.url().split('/assets/')[1]; if (k && /glb/.test(k)) console.log('finished', k, Date.now() - t0, 'ms'); });
+const t0 = Date.now();
+await page.goto(url, { waitUntil: 'load' });
+await page.waitForFunction(() => window.__ALPINE__ && document.body.classList.contains('has-loaded'), null, { timeout: 600000 });
+console.log('loaded at', Date.now() - t0);
+await page.waitForTimeout(6000);
+const info = await page.evaluate(() => {
+  const a = window.__ALPINE__;
+  const names = {};
+  a.scene.traverse((o) => { if (o.isMesh || o.isGroup) { const n = o.name || o.material?.name || ''; if (n) names[n] = (names[n] || 0) + 1; } });
+  const res = performance.getEntriesByType('resource').filter((r) => /glb/.test(r.name)).map((r) => `${r.name.split('/assets/')[1]} ${r.transferSize}B ${Math.round(r.duration)}ms`);
+  return { glb: res, wildlife: Object.keys(names).filter((n) => /deer|cow|car|rock|lodge|church/i.test(n)).slice(0, 30) };
+});
+console.log(JSON.stringify(info, null, 1));
+console.log('duplicate requests:', [...reqs].filter(([, c]) => c > 1));
+await browser.close();

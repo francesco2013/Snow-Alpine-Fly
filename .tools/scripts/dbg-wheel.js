@@ -1,0 +1,13 @@
+const a = window.__ALPINE__;
+a.enterPilot();
+const p = a.pilot;
+const out = { mode0: a.state.mode, paused0: a.state.paused };
+a.play();
+out.mode1 = a.state.mode; out.paused1 = a.state.paused;
+let called = 0;
+window.addEventListener('wheel', () => { called++; }, { passive: true });
+const before = p.targetAgl;
+window.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, deltaMode: 0, cancelable: true }));
+out.before = before; out.after = p.targetAgl; out.called = called;
+out.listeners = typeof getEventListeners === 'undefined' ? 'n/a' : 'n/a';
+return out;

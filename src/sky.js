@@ -1,0 +1,219 @@
+import * as THREE from 'three';
+import { SUN_DIR } from './mountains.js';
+
+// The visible sky is an analytic clear-sky model (Rayleigh + aerosol single
+// scattering with a multiple-scattering fill) fitted to photographic targets
+// through the ACES + grade pipeline, plus a thin cirrus layer and the sun.
+// Constants come from .tools/agents/sky/fit.mjs; keep the two in sync.
+
+// Horizon haze. These are linear-light values chosen so the horizon displays as
+// a pale blue-white; the terrain fog should use the same pair so far ridges
+// dissolve into the sky without a seam. The blue exceeds 1.0, so they are
+// linear RGB triplets (THREE.Color.setRGB), not sRGB hex.
+export const SKY_HAZE_LINEAR = [0.4333, 0.7162, 1.3214];
+export const SKY_HAZE_SUN_LINEAR = [1.0097, 1.0283, 0.9038];
+
+const vertexShader = /* glsl */ `
+  varying vec3 direction;
+
+  void main() {
+    direction = position;
+    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    gl_Position = projectionMatrix * mvPosition;
+    gl_Position.z = gl_Position.w;
+  }
+`;
+
+const fragmentShader = /* glsl */ `
+  precision highp float;
+
+  uniform vec3 uSunDir;
+  uniform vec3 uSunColor;
+  uniform vec3 uHazeColor;
+  uniform vec3 uHazeSunColor;
+  uniform vec3 uCloudColor;
+  uniform float uHazeScale;
+  uniform float uCloudOpacity;
+  uniform float uTime;
+  uniform sampler2D uNoise;
+
+  varying vec3 direction;
+
+  // Zenith optical depths and fitted constants.
+  const vec3 BETA_R = vec3(0.08334, 0.19398, 0.47597);
+  const vec3 BETA_M = vec3(0.0068, 0.0072, 0.00775);
+  const vec3 TAU = BETA_R + BETA_M;
+  const vec3 SCAT_R = BETA_R / TAU;
+  const vec3 SCAT_M = BETA_M / TAU;
+  const vec3 MS_FILL = vec3(0.85, 0.62, 1.0) * 0.0237;
+  const vec3 SUN_T = vec3(0.9861, 0.9693, 0.9278);
+  const vec3 TINT = vec3(1.18, 0.97, 1.0);
+  const float M_POW = 0.5241;
+  const float MIE_G = 0.55;
+  const float SUN_E = 13.712;
+  const float SATURATION = 1.2689;
+
+  float hash21(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  // Kasten & Young relative optical airmass (1 at the zenith, ~38 at the horizon).
+  float airmass(float cosZ) {
+    float z = degrees(acos(cosZ));
+    return 1.0 / (cosZ + 0.50572 * pow(96.07995 - z, -1.6364));
+  }
+
+  void main() {
+    vec3 dir = normalize(direction);
+    vec3 sunDir = normalize(uSunDir);
+    float cosZ = max(dir.y, 0.0);
+    float mu = dot(dir, sunDir);
+    float mu01 = max(mu, 0.0);
+
+    // Clear sky: Rayleigh and aerosol single scattering along the view ray.
+    float m = pow(airmass(cosZ), M_POW);
+    vec3 trans = exp(-TAU * m);
+    float muM = min(mu, 0.9965);
+    float phaseR = 0.0596831 * (1.0 + mu * mu);
+    float phaseM = (1.0 - MIE_G * MIE_G) / (12.566371 * pow(1.0 + MIE_G * MIE_G - 2.0 * MIE_G * muM, 1.5));
+    vec3 sky = (SCAT_R * phaseR + SCAT_M * phaseM) * (1.0 - trans)
+      + MS_FILL * (1.0 - exp(-TAU * m * 0.4));
+    sky *= SUN_T * SUN_E;
+    float skyLuma = dot(sky, vec3(0.2126, 0.7152, 0.0722));
+    sky = max(vec3(0.0), skyLuma + (sky - skyLuma) * SATURATION) * TINT;
+
+    // High cirrus: wind-stretched noise on a plane far above the camera.
+    vec2 plane = dir.xz / (dir.y + 0.10);
+    plane = mat2(0.82, 0.57, -0.57, 0.82) * plane;
+    vec2 q = plane * vec2(0.085, 0.24) + vec2(uTime * 0.0012, 0.0);
+    float warp = texture2D(uNoise, q * 0.35 + vec2(0.13, 0.71)).b - 0.5;
+    float body = texture2D(uNoise, q + vec2(warp * 0.5, warp * 0.15)).r;
+    float fibre = texture2D(uNoise, q * vec2(2.2, 4.6) + vec2(warp * 0.8, 0.37)).g;
+    float hair = texture2D(uNoise, q * vec2(5.0, 11.0) + vec2(warp * 1.6, 0.11)).g;
+    float cover = texture2D(uNoise, plane * 0.021 + vec2(0.4, 0.2)).b;
+    float cirrus = smoothstep(0.50, 0.78, body * 0.58 + fibre * 0.28 + hair * 0.14) * smoothstep(0.44, 0.64, cover);
+    cirrus *= smoothstep(0.02, 0.20, dir.y);
+    vec3 cloudLight = uCloudColor * (0.80 + 0.20 * fibre) + uSunColor * pow(mu01, 6.0) * 0.55;
+    sky = mix(sky, cloudLight, cirrus * uCloudOpacity);
+
+    // Sun: a broad aureole, a tight glow and the disc itself.
+    sky += uSunColor * (pow(mu01, 14.0) * 0.05 + pow(mu01, 160.0) * 0.28 + pow(mu01, 2200.0) * 1.4);
+    sky += uSunColor * smoothstep(0.999972, 0.999990, mu) * 26.0;
+
+    // Horizon haze, using the same formula as the terrain fog so the two meet.
+    float elevation = degrees(asin(clamp(dir.y, -1.0, 1.0)));
+    vec3 haze = mix(uHazeColor, uHazeSunColor, pow(mu01, 5.0) * 0.45);
+    sky = mix(sky, haze, exp(-max(elevation, 0.0) / uHazeScale));
+
+    // Below the horizon the haze deepens into cool ground shadow.
+    sky *= 1.0 - 0.38 * smoothstep(0.0, 0.4, -dir.y);
+
+    // Very slight dithering keeps the huge gradient free of banding.
+    float dither = (hash21(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) * 0.0025;
+    gl_FragColor = vec4(max(sky + dither, 0.0), 1.0);
+  }
+`;
+
+function latticeHash(x, y, seed) {
+  let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(seed | 0, 1442695041);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967295;
+}
+
+function periodicNoise(x, y, period, seed) {
+  const xi = Math.floor(x);
+  const yi = Math.floor(y);
+  const xf = x - xi;
+  const yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf);
+  const v = yf * yf * (3 - 2 * yf);
+  const x0 = ((xi % period) + period) % period;
+  const y0 = ((yi % period) + period) % period;
+  const x1 = (x0 + 1) % period;
+  const y1 = (y0 + 1) % period;
+  const a = latticeHash(x0, y0, seed);
+  const b = latticeHash(x1, y0, seed);
+  const c = latticeHash(x0, y1, seed);
+  const d = latticeHash(x1, y1, seed);
+  return a + (b - a) * u + (c - a + (a - b + d - c) * u) * v;
+}
+
+function periodicFbm(u, v, basePeriod, octaves, seed) {
+  let sum = 0;
+  let amp = 0.5;
+  let norm = 0;
+  let period = basePeriod;
+  for (let o = 0; o < octaves; o++) {
+    sum += periodicNoise(u * period, v * period, period, seed + o * 17) * amp;
+    norm += amp;
+    amp *= 0.5;
+    period *= 2;
+  }
+  return sum / norm;
+}
+
+// Tileable cloud noise: R = cloud body, G = fine fibre, B = large-scale cover.
+function makeCloudNoise(size = 256) {
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) {
+    const v = y / size;
+    for (let x = 0; x < size; x++) {
+      const u = x / size;
+      const i = (y * size + x) * 4;
+      data[i] = Math.round(periodicFbm(u, v, 4, 6, 11) * 255);
+      data[i + 1] = Math.round(periodicFbm(u, v, 8, 5, 23) * 255);
+      data[i + 2] = Math.round(periodicFbm(u, v, 2, 5, 37) * 255);
+      data[i + 3] = 255;
+    }
+  }
+  const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.magFilter = THREE.LinearFilter;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.generateMipmaps = true;
+  texture.colorSpace = THREE.NoColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+export function createSky() {
+  const geometry = new THREE.SphereGeometry(7200, 32, 16);
+  const uniforms = {
+    uSunDir: { value: new THREE.Vector3(SUN_DIR.x, SUN_DIR.y, SUN_DIR.z) },
+    uSunColor: { value: new THREE.Color('#fff1dc') },
+    uHazeColor: { value: new THREE.Color().setRGB(...SKY_HAZE_LINEAR) },
+    uHazeSunColor: { value: new THREE.Color().setRGB(...SKY_HAZE_SUN_LINEAR) },
+    uCloudColor: { value: new THREE.Color(0.80, 0.82, 0.86) },
+    uHazeScale: { value: 3.6 },
+    uCloudOpacity: { value: 0.5 },
+    uTime: { value: 0 },
+    uNoise: { value: makeCloudNoise() },
+  };
+
+  const material = new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader,
+    fragmentShader,
+    side: THREE.BackSide,
+    depthWrite: false,
+    depthTest: false,
+    fog: false,
+  });
+
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.name = 'Dawn sky';
+  mesh.frustumCulled = false;
+  mesh.renderOrder = -100;
+
+  return {
+    mesh,
+    uniforms,
+    update(camera, time) {
+      mesh.position.copy(camera.position);
+      uniforms.uTime.value = time;
+    },
+  };
+}
