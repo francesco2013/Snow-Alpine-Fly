@@ -5,7 +5,7 @@ import { mulberry } from './rng.js';
 import { VILLAGE, LAKE, SQUARE, riverDistance, roadDistance, pisteDistance } from './valley-config.js';
 import { TREE_CELLS, makeBillboardMaterial, makeSunSampler } from './forest.js';
 
-// The hero pine is a 58k-triangle Blender asset. It is kept for the trees the
+// The hero conifer is a 110k-triangle Blender asset. It is kept for the trees the
 // camera flies past, but three things make it affordable:
 //   * the solid parts (bark, trunk, dead branches, snow clumps) are merged into
 //     one vertex-coloured mesh with a Lambert material;
@@ -141,7 +141,7 @@ function simplifySnow(geometry) {
 export async function loadNearPine({ renderer, base }) {
   const root = base || new URL('assets/', document.baseURI).href;
   const loader = new GLTFLoader();
-  const gltf = await loader.loadAsync(`${root}models/trees/pine_hero_hi.glb`);
+  const gltf = await loader.loadAsync(`${root}models/trees/conifer_hero_hi.glb`);
   const scene = gltf.scene;
   scene.updateMatrixWorld(true);
   const bbox = new THREE.Box3().setFromObject(scene);
@@ -221,7 +221,7 @@ export function addNearPines(group, pine, terrain, village) {
   const houses = village?.placements || [];
   const sunAt = makeSunSampler(terrain);
   const positions = [];
-  for (let attempt = 0; attempt < 5000 && positions.length < 55; attempt++) {
+  for (let attempt = 0; attempt < 5000 && positions.length < 38; attempt++) {
     const aroundLake = random() < 0.2;
     const angle = random() * Math.PI * 2;
     const radius = aroundLake ? 240 + random() * 120 : 70 + Math.sqrt(random()) * 240;
@@ -230,9 +230,10 @@ export function addNearPines(group, pine, terrain, village) {
     const h = terrain.sampleHeight(x, z);
     if (h < 28 || h > 170) continue;
     if (riverDistance(x, z) < 22) continue;
-    if (roadDistance(x, z) < 5) continue;
+    if (roadDistance(x, z) < 10) continue;
     if (pisteDistance(x, z) < 46) continue;
     if (Math.hypot(x - SQUARE.x, z - SQUARE.z) < 45) continue;
+    if (Math.hypot(x - VILLAGE.x, z - VILLAGE.z) < 85) continue;
     if (Math.hypot(x - 24, z - 948) < 48) continue;
     if (Math.hypot(x - 190, z - 570) < 70 || Math.hypot(x - 215, z - 500) < 60 || Math.hypot(x - 170, z - 640) < 55) continue;
     if (x > -80 && x < 500 && z > 430 && z < 760) continue;
@@ -260,7 +261,7 @@ export function addNearPines(group, pine, terrain, village) {
   if (!positions.length) return;
 
   const billboard = group.userData.billboard;
-  const lodDistance = billboard?.material?.uniforms?.uLodDistance?.value ?? 210;
+  const lodDistance = billboard?.material?.uniforms?.uLodDistance?.value ?? 70;
   const aspect = pine.width / pine.height;
   const cellIndex = TREE_CELLS.pine_a;
 

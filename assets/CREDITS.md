@@ -27,7 +27,7 @@ included in this repository and may be reused with the project.
   kit re-export
 - Source models: Fir Tree 01 and Pine Tree 01 (the original Poly Haven blends)
   were used to render the new 2K tree sprites and to build the 110k-triangle
-  hero pine.
+  hero fir.
 
 ## ambientCG (CC0)
 - Snow010A, Snow011, Snow012, Snow013, Snow014, Snow015
@@ -50,7 +50,7 @@ flattened for runtime use.
 ## Software
 - Blender 5.2.5 LTS on an NVIDIA GeForce RTX 3080 (Cycles, OptiX) —
   modelling, tileable macro-relief authoring, cloud-field authoring, 2K tree
-  sprite renders, hero pine, boulder generation and village-kit re-export.
+  sprite renders, hero fir, boulder generation and village-kit re-export.
 - sharp (libvips) — WebP encoding and 2K roughness/AO downsampling.
 - Three.js r180, esbuild.
 
@@ -74,7 +74,7 @@ flattened for runtime use.
 - `snow_macro_albedo_2k` — large-scale snow tint.
 - `clouds_tile_4k` — 4K tileable cloud deck (altocumulus, cirrus and bank
   mask) used by the sky shader and for terrain cloud shadows.
-- `pine_hero_hi.glb` — 110k-triangle hero pine decimated from Poly Haven Pine
+- `conifer_hero_hi.glb` — 110k-triangle hero fir decimated from Poly Haven Fir
   Tree 01 LOD1, with 2,200 Blender-authored snow clumps.
 - `rock_1/2/3.glb` — 32k-triangle displaced boulders with 2K PBR.
 - `village_kit_ao_2k.glb` — the existing parametric kit retextured at 2K for

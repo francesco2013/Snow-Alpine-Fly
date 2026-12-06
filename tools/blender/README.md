@@ -52,8 +52,8 @@ SOURCE_BLEND=assets/_source/models/trees/pine_tree_01_1k.blend \
   VARIANTS=a LOD=LOD0 RES_X=2048 RES_Y=3072 SAMPLES=64 SNOW_COUNT=2800 \
   /opt/blender/blender -b --python tools/blender/render_tree_sprites.py
 
-# 5. Higher-detail hero pine, boulders, and 2K village-kit retexture
-/opt/blender/blender -b --python tools/blender/make_hero_pine.py
+# 5. Higher-detail hero fir, boulders, and 2K village-kit retexture
+/opt/blender/blender -b --python tools/blender/make_hero_conifer.py
 /opt/blender/blender -b --python tools/blender/make_boulders.py
 /opt/blender/blender -b --python tools/blender/upgrade_village_kit.py
 ```
@@ -82,7 +82,7 @@ JS
 | `textures/terrain/snow_macro_albedo_2k.webp` | `make_macro_textures.py` | large-scale snow tint |
 | `textures/sky/clouds_tile_4k.webp` | `make_cloud_texture.py` | 4K cloud deck (R cumulus, G cirrus, B banks) used by the sky and by terrain cloud shadows |
 | `models/trees/sprites/trimmed/*.webp` | `render_tree_sprites.py` | 2K forest billboards (4K atlas) |
-| `models/trees/pine_hero_hi.glb` | `make_hero_pine.py` | 110k-triangle hero pine with 2,200 fine snow clumps |
+| `models/trees/conifer_hero_hi.glb` | `make_hero_conifer.py` | 110k-triangle hero fir with 2,200 fine snow clumps |
 | `models/props/rock_[1-3].glb` | `make_boulders.py` | 32k-triangle boulders with 2K PBR |
 | `models/buildings/village_kit_ao_2k.glb` | `upgrade_village_kit.py` | same kit, 2K albedo/normal, baked vertex AO preserved |
 | `textures/ice/Ice002/*.webp` | ambientCG Ice002, 4K | lake ice colour + normal |

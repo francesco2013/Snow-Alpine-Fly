@@ -8,6 +8,8 @@ river, ski-lift infrastructure and a high-peak backdrop.
 
 ![ALPINE manual flight](preview-pilot.png)
 
+![Before and after the 2026-12 quality pass](preview-compare.png)
+
 ## Run it
 
 The app streams PBR textures, an HDRI and GLB models, so it must be served
@@ -140,8 +142,8 @@ from 60 m at 0.27 m/s.
   a slope limit, a ragged tree line and avalanche chutes. One 4K atlas and one
   shader for all billboards, built from 2K Cycles renders of the original
   Poly Haven trees, with cone lighting, distance LOD and far fade into a
-  canopy painted on the terrain. 110k-triangle hero pines near the village
-  switch to the same high-resolution impostors beyond 175 m. A baked canopy
+  canopy painted on the terrain. 110k-triangle hero firs near the village
+  switch to the same high-resolution impostors beyond 70 m. A baked canopy
   map gives the snow its tree shadows.
 - **Village:** 239 buildings from a Blender-authored kit with three detail
   levels and 2K albedo/normal maps, a stone church and three ski lodges. Ploughed roads with wheel
@@ -183,15 +185,15 @@ the asset resolution, so the counts are higher than the previous build.
 | --- | --- | --- |
 | Frame rate (RTX 3080, 1600 × 1000) | not measured | **60 fps** (vsync-capped) |
 | Load time (RTX 3080) | — | about 11 s |
-| Triangles per frame | 1.3 M (ridge) to 3.6 M (forest edge) | 2.5 M (village) to 6.6 M (forest edge) |
-| Draw calls per frame | 117 (ridge) to 566 (lake) | 120 (ridge) to 656 (forest edge) |
+| Triangles per frame | 1.3 M (ridge) to 3.6 M (forest edge) | 2.5 M (village) to 7.3 M (dense forest) |
+| Draw calls per frame | 117 (ridge) to 566 (lake) | 120 (ridge) to about 500 (forest edge) |
 | Textures uploaded | 103 | 105 |
-| `dist/` size | 100 MB | 109 MB |
+| `dist/` size | 100 MB | 108 MB |
 
 - The extra triangles are deliberate: the terrain mesh is 832² instead of 576²,
   the near pines are 110k triangles each, the boulders are 32k each, and the
-  2K tree sprites give the forest a denser silhouette. The hero pines still
-  swap to the shared billboard impostor at 175 m, and their regional chunks are
+  2K tree sprites give the forest a denser silhouette. The hero firs still
+  swap to the shared billboard impostor at 70 m, and their regional chunks are
   frustum-culled by both cameras.
 - Textures now include 4K snow/rock albedo and normal maps, 4K ice colour and
   normal, a 4K cloud field and two 4K macro-relief maps. Albedo and normal are
@@ -213,7 +215,7 @@ npm run build   # inlines JS/CSS/fonts into dist/alpine.html and copies the runt
 node dist/serve.mjs
 ```
 
-`dist/` is a complete runnable bundle (about 109 MB). The source `assets/`
+`dist/` is a complete runnable bundle (about 108 MB). The source `assets/`
 tree also contains the original downloaded archives and Blender sources used
 to produce the runtime assets; see [assets/CREDITS.md](assets/CREDITS.md) for
 attribution. The reference photos that guided the look were not used as
@@ -250,7 +252,7 @@ LTS (Cycles/OptiX).
   It is vsync-capped at 60 fps, so the headroom above 60 fps is unknown. The
   higher-detail build has roughly twice the triangles of the previous one.
 - Tree billboards are still alpha-cutout. They are now 2K sprites in a 4K
-  atlas, but at mid distance they read flatter than the 3D hero pines.
+  atlas, but at mid distance they read flatter than the 3D hero firs.
 - The snow/rock boundary on distant cliffs is driven by a coarse mip of the
   rock scan; it softens with distance but can still look stylized at 2–3 km.
   The shaded east wall is dark, and the summits are still slightly pointed.

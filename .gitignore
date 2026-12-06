@@ -37,8 +37,7 @@ dist/
 !/assets/models/props/snow_drift.glb
 !/assets/models/props/village_kit_lod1.glb
 !/assets/models/props/village_kit_lod2.glb
-!/assets/models/trees/pine_hero_webp.glb
-!/assets/models/trees/pine_hero_hi.glb
+!/assets/models/trees/conifer_hero_hi.glb
 !/assets/models/buildings/village_kit_ao_2k.glb
 !/assets/models/trees/sprites/trimmed/*.webp
 !/assets/textures/**/*.webp

@@ -1,8 +1,9 @@
-"""Build the near-field hero pine from the original Poly Haven source.
+"""Build a near-field hero conifer from the original Poly Haven source.
 
 LOD1 is decimated to ~110k triangles (the old runtime asset was 58k) and gets
 2,200 fine snow clumps, so trees the camera flies past keep branch structure
-instead of turning into a dark cone.
+instead of turning into a dark cone.  The default is a fir because its full
+conical crown matches the billboard forest better than a sparse pine.
 """
 from __future__ import annotations
 
@@ -18,9 +19,10 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import log, ROOT  # noqa: E402
 
-SRC = "/data/Sentinel Manager/assets/models/trees/pine_tree_01_1k.blend"
-OUT = os.path.join(ROOT, "assets", "models", "trees", "pine_hero_hi.glb")
+SRC = os.environ.get("SOURCE_BLEND", "/data/Sentinel Manager/assets/models/trees/fir_tree_01_1k.blend")
+OUT = os.environ.get("OUT", os.path.join(ROOT, "assets", "models", "trees", "conifer_hero_hi.glb"))
 TARGET_TRIS = int(os.environ.get("TARGET_TRIS", "110000"))
+TREE_MATCH = os.environ.get("TREE_MATCH", "fir_tree_01_a_LOD1")
 SNOW_COUNT = int(os.environ.get("SNOW_COUNT", "2200"))
 
 
@@ -40,9 +42,9 @@ def main():
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     for obj in meshes:
         obj.hide_render = True
-    tree = next((o for o in meshes if "pine_tree_01_a_LOD1" in o.name), None)
+    tree = next((o for o in meshes if TREE_MATCH in o.name), None)
     if tree is None:
-        raise RuntimeError("pine LOD1 not found")
+        raise RuntimeError(f"{TREE_MATCH} not found")
     tree.hide_render = False
     bpy.context.view_layer.objects.active = tree
     tree.select_set(True)
@@ -120,7 +122,7 @@ def main():
         export_image_format="WEBP",
         export_image_quality=90,
     )
-    log("HERO_PINE", OUT, os.path.getsize(OUT) // 1024, "KB", "snow", SNOW_COUNT)
+    log("HERO_CONIFER", OUT, os.path.getsize(OUT) // 1024, "KB", "snow", SNOW_COUNT)
 
 
 if __name__ == "__main__":

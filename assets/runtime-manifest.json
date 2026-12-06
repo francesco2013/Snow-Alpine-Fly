@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T22:56:46.558Z",
+ "generated": "2026-12-06T23:20:09.930Z",
  "source": "http://127.0.0.1:4174/",
  "files": [
   "basis/basis_transcoder.js",
@@ -22,7 +22,7 @@
   "models/props/snow_drift.glb",
   "models/props/village_kit_lod1.glb",
   "models/props/village_kit_lod2.glb",
-  "models/trees/pine_hero_hi.glb",
+  "models/trees/conifer_hero_hi.glb",
   "models/trees/sprites/trimmed/fir_a.webp",
   "models/trees/sprites/trimmed/fir_b.webp",
   "models/trees/sprites/trimmed/fir_c.webp",

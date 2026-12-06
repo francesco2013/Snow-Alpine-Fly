@@ -470,7 +470,7 @@ function makeBillboardUniforms(terrain, atlas) {
     uCanopyAlbedo: { value: new THREE.Vector3(0.085, 0.1, 0.088) },
     uFarFade: { value: new THREE.Vector2(1500, 3300) },
     uCutoff: { value: 0.3 },
-    uLodDistance: { value: 175 },
+    uLodDistance: { value: 70 },
     uHide: { value: 0 },
     uNearCull: { value: 0 },
   };

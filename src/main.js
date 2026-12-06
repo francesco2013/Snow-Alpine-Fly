@@ -433,7 +433,7 @@ async function buildWorld() {
   scene.add(forest.group);
   markLoad('forest');
 
-  setLoading(0.945, 'Planting the hero pines');
+  setLoading(0.945, 'Planting the hero firs');
   const nearPine = await loadNearPine({ renderer, base: assets.root });
   addNearPines(forest.group, nearPine, terrain, village);
 
