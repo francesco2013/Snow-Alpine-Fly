@@ -15,6 +15,7 @@ const mime = {
   '.woff2': 'font/woff2',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
 };
 // Text assets are gzipped on the fly; binary assets (GLB, HDR, JPG, PNG, WASM)

@@ -3,19 +3,33 @@ import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 
 const ROOT = new URL('assets/', document.baseURI).href;
 
-// Only the sets the scene samples are fetched. Each 2K map costs about 22 MB
-// of GPU memory once uploaded, so unused downloads are pure waste.
+// Only the sets the scene samples are fetched. The maps that carry visible
+// detail (albedo and normal) are 4K; roughness and AO are 2K because they hold
+// almost no high-frequency information. The Blender-authored macro maps add
+// the 10-500 m relief the tiled scans cannot provide.
 const SNOW_SETS = {
-  primary: { id: 'snow_01', channels: ['diffuse', 'normal', 'roughness'] },
+  primary: {
+    id: 'snow_01',
+    channels: { diffuse: '4k', normal: '4k', roughness: '2k', ao: '2k' },
+  },
 };
 const ROCK_SETS = {
-  strata: { id: 'rock_face', channels: ['diffuse', 'normal', 'roughness'] },
-  cliff: { id: 'cliff_side', channels: ['diffuse'] },
-  dark: { id: 'dark_rock', channels: ['diffuse', 'normal'] },
+  strata: {
+    id: 'rock_face',
+    channels: { diffuse: '4k', normal: '4k', roughness: '2k', ao: '2k' },
+  },
+  cliff: { id: 'cliff_side', channels: { diffuse: '2k' } },
+  dark: { id: 'dark_rock', channels: { diffuse: '2k', normal: '2k', roughness: '2k' } },
 };
 
-function textureUrl(kind, id, channel, ext = 'jpg') {
-  return `${ROOT}textures/${kind}/${id}/${id}_${channel}_2k.${ext}`;
+const MACRO_SETS = {
+  snow: 'textures/terrain/snow_macro_4k.webp',
+  snowAlbedo: 'textures/terrain/snow_macro_albedo_2k.webp',
+  rock: 'textures/terrain/rock_macro_4k.webp',
+};
+
+function textureUrl(kind, id, channel, resolution = '2k', ext = 'webp') {
+  return `${ROOT}textures/${kind}/${id}/${id}_${channel}_${resolution}.${ext}`;
 }
 
 function configureTexture(texture, renderer, srgb = false, repeat = true) {
@@ -44,8 +58,13 @@ function loadTexture(loader, url, renderer, srgb) {
 async function loadSet(kind, id, renderer, channels) {
   const result = {};
   const loader = new THREE.TextureLoader();
-  await Promise.all(channels.map(async (channel) => {
-    result[channel] = await loadTexture(loader, textureUrl(kind, id, channel), renderer, channel === 'diffuse');
+  await Promise.all(Object.entries(channels).map(async ([channel, resolution]) => {
+    result[channel] = await loadTexture(
+      loader,
+      textureUrl(kind, id, channel, resolution),
+      renderer,
+      channel === 'diffuse'
+    );
   }));
   return result;
 }
@@ -60,10 +79,12 @@ export async function loadRuntimeAssets({ renderer, onProgress }) {
   const jobs = [];
   for (const set of Object.values(SNOW_SETS)) jobs.push(loadNamedSet('snow', set, renderer));
   for (const set of Object.values(ROCK_SETS)) jobs.push(loadNamedSet('rock', set, renderer));
-  jobs.push(loadSet('road', 'asphalt_snow', renderer, ['diffuse', 'normal', 'roughness']));
+  jobs.push(loadSet('road', 'asphalt_snow', renderer, {
+    diffuse: '2k', normal: '2k', roughness: '2k', ao: '2k',
+  }));
 
   const spriteJobs = TREE_SPRITES.map(async (name) => {
-    const texture = await loadTexture(new THREE.TextureLoader(), `${ROOT}models/trees/sprites/trimmed/${name}.png`, renderer, true);
+    const texture = await loadTexture(new THREE.TextureLoader(), `${ROOT}models/trees/sprites/trimmed/${name}.webp`, renderer, true);
     texture.wrapS = texture.wrapT = THREE.ClampToEdgeWrapping;
     report();
     return texture;
@@ -71,9 +92,9 @@ export async function loadRuntimeAssets({ renderer, onProgress }) {
 
   const iceMaps = (async () => {
     const ice = {};
-    ice.diffuse = await loadTexture(new THREE.TextureLoader(), `${ROOT}textures/ice/Ice002/Ice002_2K-JPG_Color.jpg`, renderer, true);
-    ice.normal = await loadTexture(new THREE.TextureLoader(), `${ROOT}textures/ice/Ice002/Ice002_2K-JPG_NormalGL.jpg`, renderer, false);
-    ice.roughness = await loadTexture(new THREE.TextureLoader(), `${ROOT}textures/ice/Ice002/Ice002_2K-JPG_Roughness.jpg`, renderer, false);
+    ice.diffuse = await loadTexture(new THREE.TextureLoader(), `${ROOT}textures/ice/Ice002/Ice002_4K-JPG_Color.webp`, renderer, true);
+    ice.normal = await loadTexture(new THREE.TextureLoader(), `${ROOT}textures/ice/Ice002/Ice002_4K-JPG_NormalGL.webp`, renderer, false);
+    ice.roughness = await loadTexture(new THREE.TextureLoader(), `${ROOT}textures/ice/Ice002/Ice002_4K-JPG_Roughness_2k.webp`, renderer, false);
     report();
     return ice;
   })();
@@ -98,7 +119,7 @@ export async function loadRuntimeAssets({ renderer, onProgress }) {
 
   const [all, forestMaps, ice] = await Promise.all([
     Promise.all([...wrapped, ...spriteJobs, envHdr]),
-    loadSet('forest', 'forest_leaves_04', renderer, ['diffuse']),
+    loadSet('forest', 'forest_leaves_04', renderer, { diffuse: '2k' }),
     iceMaps,
   ]);
   const [snowPrimary, rockStrata, rockCliff, rockDark, roadMaps] = all;
@@ -106,6 +127,22 @@ export async function loadRuntimeAssets({ renderer, onProgress }) {
   const env = all[all.length - 1];
   const sprites = {};
   TREE_SPRITES.forEach((name, index) => { sprites[name] = spriteList[index]; });
+
+  const macro = {};
+  await Promise.all(Object.entries(MACRO_SETS).map(async ([key, rel]) => {
+    macro[key] = await loadTexture(
+      new THREE.TextureLoader(),
+      `${ROOT}${rel}`,
+      renderer,
+      key === 'snowAlbedo'
+    );
+  }));
+  const clouds = await loadTexture(
+    new THREE.TextureLoader(),
+    `${ROOT}textures/sky/clouds_tile_4k.webp`,
+    renderer,
+    false
+  );
 
   return {
     root: ROOT,
@@ -115,6 +152,8 @@ export async function loadRuntimeAssets({ renderer, onProgress }) {
     road: roadMaps,
     forest: forestMaps,
     ice,
+    macro,
+    sky: { clouds },
     sprites,
     hdri: { environment: env, sky: null },
   };

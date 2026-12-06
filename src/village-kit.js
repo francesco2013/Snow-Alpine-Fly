@@ -15,7 +15,7 @@ const TYPE_INFO = {
 // Level 0 is the hero kit; levels 1 and 2 are the trim-less rebuilds of the same
 // parametric model (no materials, matched to level 0 by node name).
 const KIT_FILES = [
-  'models/buildings/village_kit_ao.glb',
+  'models/buildings/village_kit_ao_2k.glb',
   'models/props/village_kit_lod1.glb',
   'models/props/village_kit_lod2.glb',
 ];

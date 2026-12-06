@@ -24,7 +24,7 @@ async function loadTemplate(loader, root, file) {
 
 // The authored drift is a 56x36 height field with a solidified underside (12k triangles
 // each, 545 of them). This is the same mound at the resolution it is actually seen at.
-function makeDriftGeometry(segX = 16, segZ = 12) {
+function makeDriftGeometry(segX = 26, segZ = 20) {
   const sx = 5.0;
   const sz = 3.2;
   const positions = [];
@@ -62,7 +62,7 @@ function makeDriftGeometry(segX = 16, segZ = 12) {
   return geometry;
 }
 
-export async function loadProps({ base, onProgress }) {
+export async function loadProps({ base, onProgress, maps }) {
   const loader = new GLTFLoader();
   const files = [
     ['drift', 'snow_drift.glb'],
@@ -75,7 +75,21 @@ export async function loadProps({ base, onProgress }) {
   let done = 0;
   for (const [id, file] of files) {
     const template = await loadTemplate(loader, base, file);
-    if (id === 'drift') template.parts = [{ geometry: makeDriftGeometry(), material: template.parts[0].material }];
+    if (id === 'drift') {
+      // The authored drift mesh is 12k triangles per mound and there are 545
+      // of them, so the runtime uses a denser procedural mound and the 4K snow
+      // set for the detail instead.
+      const material = new THREE.MeshStandardMaterial({
+        map: maps?.snow?.primary?.diffuse || template.parts[0].material?.map || null,
+        normalMap: maps?.snow?.primary?.normal || template.parts[0].material?.normalMap || null,
+        roughnessMap: maps?.snow?.primary?.roughness || template.parts[0].material?.roughnessMap || null,
+        roughness: 1,
+        metalness: 0,
+        color: 0xf6f9ff,
+      });
+      material.normalScale.set(0.7, 0.7);
+      template.parts = [{ geometry: makeDriftGeometry(26, 20), material }];
+    }
     if (id.startsWith('rock')) {
       // Only the first rock carries the texture set; the others are geometry alone.
       rockMaterial ||= createRockMaterial(template.parts[0].material);

@@ -310,7 +310,7 @@ async function buildWorld() {
   sunLight.position.set(SUN_DIR.x * 2400, SUN_DIR.y * 2400, SUN_DIR.z * 2400);
   sunLight.target.position.set(0, 0, 0);
   sunLight.castShadow = true;
-  sunLight.shadow.mapSize.set(2048, 2048);
+  sunLight.shadow.mapSize.set(4096, 4096);
   sunLight.shadow.camera.near = 10;
   sunLight.shadow.camera.far = 3200;
   sunLight.shadow.camera.left = -520;
@@ -330,7 +330,7 @@ async function buildWorld() {
   fillLight.target.position.set(0, 0, -500);
   scene.add(fillLight, fillLight.target);
 
-  sky = createSky();
+  sky = createSky({ clouds: assets.sky.clouds });
   sky.mesh.visible = true;
   scene.add(sky.mesh);
 
@@ -419,7 +419,7 @@ async function buildWorld() {
       metalness: 0,
       color: 0xf4f8ff,
     });
-    snowMaterial.normalScale.set(0.3, 0.3);
+    snowMaterial.normalScale.set(0.48, 0.48);
     village.group.traverse((obj) => {
       if (!obj.isMesh) return;
       if (obj.material === village.materials.road) obj.material = roadMaterial;
@@ -438,7 +438,7 @@ async function buildWorld() {
   addNearPines(forest.group, nearPine, terrain, village);
 
   setLoading(0.958, 'Drifting the snow');
-  const props = await loadProps({ base: assets.root, onProgress: (p) => setLoading(0.958 + p * 0.018, 'Drifting the snow') });
+  const props = await loadProps({ base: assets.root, maps: assets, onProgress: (p) => setLoading(0.958 + p * 0.018, 'Drifting the snow') });
   addProps(village.group, props, terrain, village);
   await addCliffs({ group: village.group, terrain });
   markLoad('props');

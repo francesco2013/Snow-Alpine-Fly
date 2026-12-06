@@ -130,20 +130,21 @@ from 60 m at 0.27 m/s.
 
 ## What is inside
 
-- **Landscape:** a 6.2 km heightfield with pyramidal peaks, arêtes, radial
-  ribs, couloirs, cirques and tilted bedding terraces. The terrain shader
-  splits snow from rock by slope, curvature and drainage, adds wind-drift
-  relief and bedding ledges on steep faces, and uses biplanar rock sampling
-  with distance LOD. A polar far-field mesh with real relief closes the
-  horizon.
+- **Landscape:** a 6.2 km, 832² heightfield with pyramidal peaks, arêtes,
+  radial ribs, couloirs, cirques and tilted bedding terraces. The terrain
+  shader splits snow from rock by slope, curvature and drainage, adds
+  biplanar 4K snow/rock scans with a distance LOD, and layers Blender-authored
+  4K macro relief (420 m sastrugi/dunes and 300 m bedded gneiss) over the
+  whole massif. A polar far-field mesh with real relief closes the horizon.
 - **Forest:** about 210,000 trees (spruce, larch, pine) on a jittered grid with
-  a slope limit, a ragged tree line and avalanche chutes. One atlas and one
-  shader for all billboards, with cone lighting, distance LOD and far fade
-  into a canopy painted on the terrain. 3D hero pines near the village switch
-  to impostors beyond 210 m. A baked canopy map gives the snow its tree
-  shadows.
+  a slope limit, a ragged tree line and avalanche chutes. One 4K atlas and one
+  shader for all billboards, built from 2K Cycles renders of the original
+  Poly Haven trees, with cone lighting, distance LOD and far fade into a
+  canopy painted on the terrain. 110k-triangle hero pines near the village
+  switch to the same high-resolution impostors beyond 175 m. A baked canopy
+  map gives the snow its tree shadows.
 - **Village:** 239 buildings from a Blender-authored kit with three detail
-  levels, a stone church and three ski lodges. Ploughed roads with wheel
+  levels and 2K albedo/normal maps, a stone church and three ski lodges. Ploughed roads with wheel
   tracks, snow banks, driveways, trodden paths, shovelled heaps, a market
   square with a fountain, stalls and a Christmas tree, street lamps, fences,
   woodpiles and chimney smoke.
@@ -152,18 +153,21 @@ from 60 m at 0.27 m/s.
   frozen river with ice shelves; snow banks generated against the height
   field; a jetty, a boathouse and fishing huts.
 - **Rock:** generated cliff bands and boulder fields that use the terrain's
-  grey rock recipe with snow on the ledges.
+  grey rock recipe with snow on the ledges, plus three 32k-triangle displaced
+  boulders with 2K PBR maps.
 - **Ski infrastructure:** chairlift with towers, cables and cabins; a
   funicular with two moving cars; groomed pistes with corduroy, poles, netting
   and snow cannons.
 - **Life:** moving and parked cars, red deer in the meadows and cattle by the
   farm, and circling birds.
 - **Sky and light:** an analytic clear-sky model fitted to photographic
-  targets, cirrus from a tileable noise texture, a sun disc and glow, and
-  distance haze that matches the horizon. The old cloud and mist sprites were
-  removed; the snowfall particles are off by default.
-- **Rendering:** real-time directional shadows, MSAA, N8AO ambient occlusion,
-  SMAA, ACES, restrained bloom and a film grade with a soft shoulder.
+  targets, a Blender-authored 4K cloud deck (altocumulus and cirrus) with
+  sun-side shading, a sun disc and glow, and distance haze that matches the
+  horizon. The same cloud field is projected on the terrain as drifting cloud
+  shadows. The snowfall particles are off by default.
+- **Rendering:** 4096² real-time directional shadows, MSAA, N8AO ambient
+  occlusion, SMAA, ACES, restrained bloom and a film grade with a soft
+  shoulder.
 - **Flight model:** acceleration-limited thrust with momentum, banking, three
   profiles topping out at roughly **80 / 190 / 330 km/h**, airspace and
   ceiling limits that ease in rather than stop the drone, and return-to-home
@@ -171,26 +175,31 @@ from 60 m at 0.27 m/s.
 
 ## Performance
 
-Measured in headless Chromium on a software renderer (SwiftShader), so the
-frame rate itself is not representative; the counts are.
+Measured in headless Chromium on the RTX 3080 (ANGLE/Vulkan) at 1600 × 1000,
+and with SwiftShader for the geometry counts. The 2026-12 quality pass raises
+the asset resolution, so the counts are higher than the previous build.
 
-| | Before | After |
+| | Previous build | This build |
 | --- | --- | --- |
-| Triangles per frame | 48.5 M in every view | 1.3 M (ridge) to 3.6 M (forest edge) |
-| Draw calls per frame | 332 | 117 (ridge) to 566 (lake) |
-| Textures loaded at runtime | 42 | 17 |
-| `dist/` size | 261 MB | 100 MB |
-| Load time (software renderer) | 17 s | 12–14 s |
+| Frame rate (RTX 3080, 1600 × 1000) | not measured | **60 fps** (vsync-capped) |
+| Load time (RTX 3080) | — | about 11 s |
+| Triangles per frame | 1.3 M (ridge) to 3.6 M (forest edge) | 2.5 M (village) to 6.6 M (forest edge) |
+| Draw calls per frame | 117 (ridge) to 566 (lake) | 120 (ridge) to 656 (forest edge) |
+| Textures uploaded | 103 | 105 |
+| `dist/` size | 100 MB | 109 MB |
 
-- The triangle count fell by about 18×: the forest draws 0.2–0.4 M triangles
-  in 16–34 draw calls, the buildings use three detail levels with low-poly
-  shadow proxies, cars and animals are instanced, and the lake, river, banks
-  and cliffs are a few dozen meshes.
-- Draw calls went up because the forest and the buildings are now split into
-  chunks that the main and shadow cameras can cull, and because each detail
-  level is its own mesh. Static village meshes that share a material are
-  merged at load.
-- `dist/` ships only the 36 files the page requests
+- The extra triangles are deliberate: the terrain mesh is 832² instead of 576²,
+  the near pines are 110k triangles each, the boulders are 32k each, and the
+  2K tree sprites give the forest a denser silhouette. The hero pines still
+  swap to the shared billboard impostor at 175 m, and their regional chunks are
+  frustum-culled by both cameras.
+- Textures now include 4K snow/rock albedo and normal maps, 4K ice colour and
+  normal, a 4K cloud field and two 4K macro-relief maps. Albedo and normal are
+  WebP; roughness/AO are 2K because they carry very little high-frequency
+  information.
+- The sky, the cloud shadows and the terrain detail are separate layers, so
+  the visual upgrade does not need extra draw calls per tree or per building.
+- `dist/` ships only the 49 files the page requests
   (`assets/runtime-manifest.json`, regenerated by
   `node .tools/scripts/asset-manifest.mjs`). The server gzips the page and
   caches assets for a day.
@@ -204,7 +213,7 @@ npm run build   # inlines JS/CSS/fonts into dist/alpine.html and copies the runt
 node dist/serve.mjs
 ```
 
-`dist/` is a complete runnable bundle (about 100 MB). The source `assets/`
+`dist/` is a complete runnable bundle (about 109 MB). The source `assets/`
 tree also contains the original downloaded archives and Blender sources used
 to produce the runtime assets; see [assets/CREDITS.md](assets/CREDITS.md) for
 attribution. The reference photos that guided the look were not used as
@@ -212,19 +221,44 @@ assets.
 
 Development tools live in `.tools/scripts/`: `sim-pilot.mjs` (flight-dynamics
 harness), `capture.mjs` and `probe.mjs` (headless screenshots and in-page
-measurements), `asset-manifest.mjs`.
+measurements), `asset-manifest.mjs`. `capture.mjs` accepts `GPU=1` to use the
+real GPU instead of SwiftShader.
 
-Technology: Three.js r180, custom GLSL, EffectComposer, esbuild, Blender 4.5.3.
+## Asset pipeline
+
+The 2026-12 quality pass is reproducible from `tools/blender/`:
+
+- `make_macro_textures.py` authors the 4K snow and rock relief maps.
+- `make_cloud_texture.py` authors the 4K cloud deck.
+- `render_tree_sprites.py` renders the 2K tree sprites with Cycles on the GPU.
+- `make_hero_pine.py`, `make_boulders.py` and `upgrade_village_kit.py` build the
+  higher-detail GLBs.
+- `fetch_sources.py` and `optimize_textures.mjs` fetch the CC0 maps and encode
+  the runtime WebP set.
+
+See [tools/blender/README.md](tools/blender/README.md) for the exact commands,
+outputs and licences. Every Cycles render asserts an OptiX/CUDA device before
+starting; the RTX 3080 build reported 97 % GPU utilisation at 259 W during the
+512-sample validation render.
+
+Technology: Three.js r180, custom GLSL, EffectComposer, esbuild, Blender 5.2.5
+LTS (Cycles/OptiX).
 
 ## Known limits
 
-- Everything was rendered and measured in headless Chromium with a software
-  renderer. Frame rate on real GPUs was not measured.
-- Tree billboards are alpha-cutout, so their edges rely on SMAA.
-- The peaks are a little too clean and the summits too pointed; the far ranges
-  are subtle. The shaded east wall is dark.
-- Pressure ridges on the lake are flat at very close range and the river water
-  is plain.
+- Frame rate was measured at 1600 × 1000 on an RTX 3080 through ANGLE/Vulkan.
+  It is vsync-capped at 60 fps, so the headroom above 60 fps is unknown. The
+  higher-detail build has roughly twice the triangles of the previous one.
+- Tree billboards are still alpha-cutout. They are now 2K sprites in a 4K
+  atlas, but at mid distance they read flatter than the 3D hero pines.
+- The snow/rock boundary on distant cliffs is driven by a coarse mip of the
+  rock scan; it softens with distance but can still look stylized at 2–3 km.
+  The shaded east wall is dark, and the summits are still slightly pointed.
+- Cloud shadows are one drifting 2D field, so they do not exactly match the
+  shape or timing of the cloud deck overhead.
+- The lake is mostly wind-packed snow; bare blue ice is exposed mainly at the
+  edges, fractures and pressure ridges. Pressure ridges are flat at very close
+  range and the river water is plain.
 - The village ground is smooth below about 3 m.
 - Over cliffs the drone cannot follow the ground down at full speed; it slows
   down, and the height above ground can exceed the selected one for a few

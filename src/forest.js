@@ -26,7 +26,7 @@ function mulberry32(seed) {
 // The tall bare trunks of the fir renders are given a skirt of drooping lower
 // branches, which is what removes the picket-fence look at forest edges.
 // ---------------------------------------------------------------------------
-export const ATLAS_SIZE = 2048;
+export const ATLAS_SIZE = 4096;
 const ATLAS_COLUMNS = 4;
 const CELL_WIDTH = ATLAS_SIZE / ATLAS_COLUMNS;
 const CELL_PAD = 14;
@@ -470,7 +470,7 @@ function makeBillboardUniforms(terrain, atlas) {
     uCanopyAlbedo: { value: new THREE.Vector3(0.085, 0.1, 0.088) },
     uFarFade: { value: new THREE.Vector2(1500, 3300) },
     uCutoff: { value: 0.3 },
-    uLodDistance: { value: 210 },
+    uLodDistance: { value: 175 },
     uHide: { value: 0 },
     uNearCull: { value: 0 },
   };

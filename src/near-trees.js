@@ -141,7 +141,7 @@ function simplifySnow(geometry) {
 export async function loadNearPine({ renderer, base }) {
   const root = base || new URL('assets/', document.baseURI).href;
   const loader = new GLTFLoader();
-  const gltf = await loader.loadAsync(`${root}models/trees/pine_hero_webp.glb`);
+  const gltf = await loader.loadAsync(`${root}models/trees/pine_hero_hi.glb`);
   const scene = gltf.scene;
   scene.updateMatrixWorld(true);
   const bbox = new THREE.Box3().setFromObject(scene);
@@ -213,7 +213,7 @@ function makeProxyGeometry(width, height, cell) {
 }
 
 const CHUNK = 120;
-const LOD_MARGIN = 12;
+const LOD_MARGIN = 1;
 
 export function addNearPines(group, pine, terrain, village) {
   if (!pine?.solid || !pine?.needles) return;
@@ -339,7 +339,7 @@ export function addNearPines(group, pine, terrain, village) {
     proxy.name = 'Hero pine shadow';
     solid.castShadow = false;
     needles.castShadow = false;
-    proxy.castShadow = true;
+    proxy.castShadow = false;
     proxy.customDepthMaterial = proxyDepth;
 
     let cx = 0;
@@ -411,7 +411,7 @@ export function addNearPines(group, pine, terrain, village) {
     geometry.boundingSphere = new THREE.Sphere(center, radius + pine.height);
 
     const material = makeBillboardMaterial(billboard.terrain, billboard.atlas, {
-      uNearCull: { value: lodDistance - LOD_MARGIN },
+      uNearCull: { value: lodDistance },
     });
     const impostor = new THREE.Mesh(geometry, material);
     impostor.name = 'Hero pine impostor';
@@ -421,7 +421,7 @@ export function addNearPines(group, pine, terrain, village) {
       for (let i = 0; i < chunkList.length; i++) {
         const chunk = chunkList[i];
         const distance = Math.max(0, camera.position.distanceTo(chunk.center) - chunk.radius);
-        const near = distance < lodDistance + LOD_MARGIN;
+        const near = distance < lodDistance;
         chunk.solid.visible = near;
         chunk.needles.visible = near;
         chunk.proxy.visible = near;

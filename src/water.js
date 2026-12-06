@@ -349,8 +349,8 @@ const lakeFragment = /* glsl */ `
     // Wind-swept snow: long drifts from the baked field with soft edges, a thin
     // dusting around them and a snow fringe wherever the ice meets the shore.
     float field = snowField( p, fine ) + ( micro - 0.5 ) * 0.02;
-    float cover = smoothstep( 0.55, 0.645, field );
-    float dust = smoothstep( 0.40, 0.56, field ) * 0.55;
+    float cover = smoothstep( 0.60, 0.70, field );
+    float dust = smoothstep( 0.47, 0.60, field ) * 0.40;
     float fringe = 1.0 - smoothstep( 0.25, 2.6, depth + ( fine - 0.5 ) * 1.3 );
     float snow = max( max( cover, dust ), fringe ) * ( 1.0 - mouth );
 
@@ -384,7 +384,7 @@ const lakeFragment = /* glsl */ `
     vec2 iceUv = p * 0.021;
     vec3 iceTex = texture2D( uIceAlbedo, iceUv ).rgb;
     vec3 iceN = texture2D( uIceNormal, iceUv * 1.9 ).xyz * 2.0 - 1.0;
-    vec3 Ni = normalize( vec3( iceN.x * 0.030, 1.0, iceN.y * 0.030 ) );
+    vec3 Ni = normalize( vec3( iceN.x * 0.058, 1.0, iceN.y * 0.058 ) );
     if ( mouth > 0.001 ) {
       vec3 mn = texture2D( uNormalMap, vec2( ( p.x - rcx ) * 0.06, ( p.y - uTime * 1.2 ) * 0.03 ) ).xyz * 2.0 - 1.0;
       Ni = normalize( mix( Ni, vec3( mn.x * 0.10, 1.0, mn.y * 0.10 ), mouth ) );

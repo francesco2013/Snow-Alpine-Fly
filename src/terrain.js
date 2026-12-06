@@ -5,7 +5,7 @@ import { clamp, smoothstep } from './noise.js';
 
 export const TERRAIN_SIZE = 6200;
 export const TERRAIN_CENTER_Z = -200;
-export const TERRAIN_SEGMENTS = typeof window !== 'undefined' && window.innerWidth < 760 ? 448 : 576;
+export const TERRAIN_SEGMENTS = typeof window !== 'undefined' && window.innerWidth < 760 ? 512 : 832;
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve()));
 
@@ -66,9 +66,15 @@ const fragmentShader = /* glsl */ `
   uniform float uTime;
   uniform sampler2D uSnowAlbedo;
   uniform sampler2D uSnowNormal;
+  uniform sampler2D uSnowAO;
   uniform sampler2D uRockAlbedo;
   uniform sampler2D uRockAlbedo2;
   uniform sampler2D uRockNormal;
+  uniform sampler2D uRockAO;
+  uniform sampler2D uMacroSnow;
+  uniform sampler2D uMacroRock;
+  uniform sampler2D uMacroAlbedo;
+  uniform sampler2D uClouds;
   uniform sampler2D uForestAlbedo;
   uniform sampler2D uDriftTex;
   uniform float uSnowScale;
@@ -213,6 +219,9 @@ const fragmentShader = /* glsl */ `
 
     float detailFade = 1.0 - smoothstep(380.0, 1900.0, camDist);
     float driftFade = 1.0 - smoothstep(1600.0, 6000.0, camDist);
+    // Sub-20 m noise is beautiful underfoot and pure aliasing at 2 km. Fade it
+    // before it turns the snow edge and the strata into moire.
+    float nearDetail = 1.0 - smoothstep(220.0, 1500.0, camDist);
 
     float macro = fbm2(wp.xz * 0.0034 + vec2(wp.y * 0.0012, -3.2));
     float mid = fbm3(wp.xz * 0.021 + vec2(7.4, wp.y * 0.007));
@@ -285,8 +294,13 @@ const fragmentShader = /* glsl */ `
 
     // The snow edge is crisp: on steep ground the bedded rock scan and the
     // fine noise decide where it clings, so ledges and joints keep it.
-    float snow = smoothstep(0.535, 0.615, hold + (fine - 0.5) * 0.08 + (ledge - 0.4) * 0.30 * steep);
-    float dust = smoothstep(0.64, 0.76, mid * 0.55 + fine * 0.45 + hollow * 0.3) * 0.5;
+    // Far snow edges come from the rock scan at a coarse mip; soften them so
+// they do not staircase, while keeping the near edge crisp.
+    float ledgeWeight = 0.30 * mix(0.55, 1.0, nearDetail);
+    float edgeSoft = mix(0.075, 0.040, nearDetail);
+    float snow = smoothstep(0.575 - edgeSoft, 0.575 + edgeSoft,
+      hold + (fine - 0.5) * mix(0.018, 0.145, nearDetail) + (ledge - 0.4) * ledgeWeight * steep);
+    float dust = smoothstep(0.64, 0.76, mid * 0.55 + mix(0.5, fine, nearDetail) * 0.45 + hollow * 0.3) * 0.5;
     snow = max(snow, dust);
 
     vec3 rockColor = uRockDark;
@@ -295,7 +309,13 @@ const fragmentShader = /* glsl */ `
       // Cold gneiss: the downloads are rust and ochre, so only their structure
       // is kept and the colour comes from the rock palette.
       rockColor = mix(uRockDark, uRockLight, ledge);
-      rockColor *= 0.72 + 0.56 * mid;
+      rockColor *= 0.82 + 0.44 * mix(0.5, mid, 0.35 + 0.65 * nearDetail);
+      // Bedding bands: the geometry already steps into ledges, but the faces
+      // need a colour change across each bed or they read as one grey sheet.
+      float strata = 0.5 + 0.5 * sin(
+        (wp.y + wp.x * 0.18 - wp.z * 0.07 + (mid - 0.5) * 22.0) * 0.42 + 1.1
+      );
+      rockColor *= 0.82 + 0.30 * strata * wall * nearDetail;
       // A little iron staining and lichen keeps the grey from going dead.
       rockColor = mix(rockColor, rockColor * vec3(1.10, 1.0, 0.86), smoothstep(0.45, 0.85, macro) * 0.6);
       streak = vnoise(vec2((wp.x + wp.z) * 0.11, wp.y * 0.012 + 3.7));
@@ -312,15 +332,34 @@ const fragmentShader = /* glsl */ `
     vec3 snowColor = uSnowColor;
     vec3 snowN = vec3(0.0);
     vec3 driftN = vec3(0.0);
+    float snowAO = 1.0;
+    float snowRough = 0.62;
     if (snow > 0.004) {
       vec3 sA = biSample(uSnowAlbedo, wp, Ng, uSnowScale).rgb;
       vec3 sB = biSample(uSnowAlbedo, wp, Ng, uSnowDetailScale).rgb;
       snowColor = mix(sA, sB, 0.42);
+      // 4K macro albedo breaks up kilometres of white without touching the
+      // near-field scan colour.
+      vec3 macroAlbedo = biSample(uMacroAlbedo, wp, Ng, 1.0 / 420.0).rgb;
+      snowColor *= mix(vec3(1.0), macroAlbedo * 1.04, 0.35);
       snowColor *= mix(uSnowValleyColor, uSnowColor, smoothstep(20.0, 520.0, wp.y));
-      snowColor *= 0.95 + 0.10 * mid;
+      snowColor *= 0.95 + 0.10 * mix(0.5, mid, 0.3 + 0.7 * nearDetail);
       // Hollows hold colder, slightly bluer snow.
       snowColor *= mix(vec3(1.0), vec3(0.93, 0.97, 1.05), smoothstep(0.02, 0.4, hollow));
       snowN = biNormal(uSnowNormal, wp, Ng, uSnowDetailScale);
+
+      // Wind relief at 420 m and 140 m. This is the layer that gives distant
+      // snowfields their dunes and makes the massif read as snow, not paper.
+      vec3 macroSnowN =
+        biNormal(uMacroSnow, wp, Ng, 1.0 / 420.0) * 1.00
+        + biNormal(uMacroSnow, wp + vec3(37.0, 11.0, -23.0), Ng, 1.0 / 137.0) * 0.55;
+      snowN += macroSnowN * 1.95;
+
+      vec4 macroPack = biSample(uMacroSnow, wp, Ng, 1.0 / 420.0);
+      snowAO = mix(1.0, macroPack.b, 0.55);
+      snowRough = mix(0.62, macroPack.a, 0.45);
+      float scanAO = biSample(uSnowAO, wp, Ng, uSnowScale).r;
+      snowAO *= mix(0.72, 1.0, scanAO);
 
       // Wind drifts: long along the prevailing wind, short across it.
       vec2 w = vec2(wp.x * 0.82 + wp.z * 0.57, -wp.x * 0.57 + wp.z * 0.82);
@@ -352,6 +391,21 @@ const fragmentShader = /* glsl */ `
 
     // Rock relief has to survive across the valley; snow micro-relief is for
     // close range only.
+    // Bedded/cracked rock at two macro scales. The 4K scan supplies the joint
+    // detail; these add the ledges and buttresses a cliff shows at 100-500 m.
+    if (snow < 0.996) {
+      vec3 macroRockN =
+        biNormal(uMacroRock, pw, Ng, 1.0 / 300.0) * 1.15
+        + biNormal(uMacroRock, pw + vec3(-19.0, 7.0, 31.0), Ng, 1.0 / 97.0) * 0.55;
+      rockN += macroRockN * 1.60;
+    }
+    float rockAO = 1.0;
+    if (snow < 0.996) {
+      vec4 rockPack = biSample(uMacroRock, pw, Ng, 1.0 / 300.0);
+      float scanAO = biSample(uRockAO, pw, Ng, uRockScale).r;
+      rockAO = mix(1.0, rockPack.b, 0.62) * mix(0.70, 1.0, scanAO);
+    }
+
     float detail = uNormalStrength * (0.6 + 0.4 * uDetailStrength);
     float rockFade = 1.0 - smoothstep(2600.0, 7500.0, camDist);
     float snowFade = 1.0 - smoothstep(380.0, 1900.0, camDist);
@@ -374,8 +428,14 @@ const fragmentShader = /* glsl */ `
       );
     #endif
     sun *= sunShadow;
+    // Cloud shadows: the same Blender cloud field, projected on the ground and
+    // drifting slowly. Broad banks read as the valley passing in and out of sun.
+    vec2 cloudUv = wp.xz * 0.000165 + vec2(uTime * 0.0000042, uTime * 0.0000014);
+    float cloudBank = texture2D(uClouds, cloudUv).b;
+    float cloudShade = mix(0.70, 1.0, smoothstep(0.30, 0.66, cloudBank));
+    sun *= cloudShade;
     float hemi = 0.5 + 0.5 * N.y;
-    vec3 ambient = mix(uGroundLight, uSkyLight, hemi) * vOcc;
+    vec3 ambient = mix(uGroundLight, uSkyLight, hemi) * vOcc * mix(rockAO, snowAO, snow);
     ambient *= mix(0.68, 1.0, ground);
 
     // Sunlit snowfields throw a lot of light back up at shaded walls.
@@ -388,10 +448,13 @@ const fragmentShader = /* glsl */ `
     color += uSunColor * fresnel * snow * back * 0.62;
     color += uSkyLight * snow * (0.10 + 0.16 * smoothstep(0.2, 0.9, N.y));
 
+    // Snow in shadow is lit by the sky, not black: a blue fill keeps tree and
+    // cloud shadows readable instead of punching holes in the snow.
+    color += albedo * uSkyLight * snow * (1.0 - sun) * 0.42;
     float shadowTint = (1.0 - sun) * (1.0 - ground) * 0.22;
     color += uSkyLight * snow * shadowTint;
 
-    float roughness = 0.62;
+    float roughness = mix(0.62, snowRough, snow);
     vec3 H = normalize(V + L);
     float specPower = mix(28.0, 130.0, 1.0 - roughness);
     float spec = pow(max(dot(N, H), 0.0), specPower);
@@ -830,8 +893,8 @@ export async function createTerrain({ onProgress = () => {}, maps } = {}) {
     uGroundLight: { value: new THREE.Color('#73808a') },
     uSnowColor: { value: new THREE.Color('#f7fbff') },
     uSnowValleyColor: { value: new THREE.Color('#e8f1f9') },
-    uRockDark: { value: new THREE.Color('#3d4247') },
-    uRockLight: { value: new THREE.Color('#8f9193') },
+    uRockDark: { value: new THREE.Color('#4b5054') },
+    uRockLight: { value: new THREE.Color('#a5a39d') },
     uAlpenglow: { value: new THREE.Color('#ffd3b1') },
     uForestColor: { value: new THREE.Color('#15231a') },
     uCanopyAlbedo: { value: new THREE.Vector3(0.085, 0.1, 0.088) },
@@ -844,15 +907,21 @@ export async function createTerrain({ onProgress = () => {}, maps } = {}) {
     uTime: { value: 0 },
     uSnowAlbedo: { value: maps.snow.primary.diffuse },
     uSnowNormal: { value: maps.snow.primary.normal },
+    uSnowAO: { value: maps.snow.primary.ao },
     uRockAlbedo: { value: maps.rock.strata.diffuse },
     uRockAlbedo2: { value: maps.rock.cliff.diffuse },
     uRockNormal: { value: maps.rock.strata.normal },
+    uRockAO: { value: maps.rock.strata.ao },
+    uMacroSnow: { value: maps.macro.snow },
+    uMacroRock: { value: maps.macro.rock },
+    uMacroAlbedo: { value: maps.macro.snowAlbedo },
+    uClouds: { value: maps.sky.clouds },
     uForestAlbedo: { value: maps.forest.diffuse },
     uDriftTex: { value: makeDriftTexture() },
     uSnowScale: { value: 0.06 },
     uSnowDetailScale: { value: 0.26 },
     uRockScale: { value: 0.045 },
-    uNormalStrength: { value: 0.52 },
+    uNormalStrength: { value: 0.86 },
     uDriftStrength: { value: 1.0 },
     uSunIntensity: { value: 2.3 },
     uAmbientIntensity: { value: 0.72 },

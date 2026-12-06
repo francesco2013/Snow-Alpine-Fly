@@ -38,6 +38,11 @@ dist/
 !/assets/models/props/village_kit_lod1.glb
 !/assets/models/props/village_kit_lod2.glb
 !/assets/models/trees/pine_hero_webp.glb
+!/assets/models/trees/pine_hero_hi.glb
+!/assets/models/buildings/village_kit_ao_2k.glb
+!/assets/models/trees/sprites/trimmed/*.webp
+!/assets/textures/**/*.webp
+!/assets/textures/sky/**
 !/assets/models/trees/sprites/trimmed/fir_a.png
 !/assets/models/trees/sprites/trimmed/fir_b.png
 !/assets/models/trees/sprites/trimmed/fir_c.png
@@ -58,3 +63,7 @@ dist/
 !/assets/textures/snow/snow_01/snow_01_diffuse_2k.jpg
 !/assets/textures/snow/snow_01/snow_01_normal_2k.jpg
 !/assets/textures/snow/snow_01/snow_01_roughness_2k.jpg
+
+# Blender Python caches
+__pycache__/
+*.pyc

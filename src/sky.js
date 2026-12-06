@@ -36,6 +36,7 @@ const fragmentShader = /* glsl */ `
   uniform float uCloudOpacity;
   uniform float uTime;
   uniform sampler2D uNoise;
+  uniform sampler2D uClouds;
 
   varying vec3 direction;
 
@@ -84,19 +85,24 @@ const fragmentShader = /* glsl */ `
     float skyLuma = dot(sky, vec3(0.2126, 0.7152, 0.0722));
     sky = max(vec3(0.0), skyLuma + (sky - skyLuma) * SATURATION) * TINT;
 
-    // High cirrus: wind-stretched noise on a plane far above the camera.
-    vec2 plane = dir.xz / (dir.y + 0.10);
+    // Winter cloud deck. A Blender-authored 4K tileable field is projected on
+    // a plane above the camera: R = altocumulus, G = cirrus, B = cloud banks.
+    // The plane projection compresses the cells toward the horizon naturally.
+    vec2 plane = dir.xz / (dir.y + 0.115);
     plane = mat2(0.82, 0.57, -0.57, 0.82) * plane;
-    vec2 q = plane * vec2(0.085, 0.24) + vec2(uTime * 0.0012, 0.0);
-    float warp = texture2D(uNoise, q * 0.35 + vec2(0.13, 0.71)).b - 0.5;
-    float body = texture2D(uNoise, q + vec2(warp * 0.5, warp * 0.15)).r;
-    float fibre = texture2D(uNoise, q * vec2(2.2, 4.6) + vec2(warp * 0.8, 0.37)).g;
-    float hair = texture2D(uNoise, q * vec2(5.0, 11.0) + vec2(warp * 1.6, 0.11)).g;
-    float cover = texture2D(uNoise, plane * 0.021 + vec2(0.4, 0.2)).b;
-    float cirrus = smoothstep(0.50, 0.78, body * 0.58 + fibre * 0.28 + hair * 0.14) * smoothstep(0.44, 0.64, cover);
-    cirrus *= smoothstep(0.02, 0.20, dir.y);
-    vec3 cloudLight = uCloudColor * (0.80 + 0.20 * fibre) + uSunColor * pow(mu01, 6.0) * 0.55;
-    sky = mix(sky, cloudLight, cirrus * uCloudOpacity);
+    vec2 q = plane * 0.22 + vec2(uTime * 0.00055, uTime * 0.00019);
+    vec3 cloud = texture2D(uClouds, q).rgb;
+    vec3 cloudFar = texture2D(uClouds, q * 2.7 + vec2(0.31, 0.17)).rgb;
+    float cumulus = smoothstep(0.08, 0.64, cloud.r) * smoothstep(0.02, 0.16, cloudFar.r);
+    float cirrus = smoothstep(0.38, 0.78, cloud.g);
+    float cover = clamp(cumulus * 0.95 + cirrus * 0.28, 0.0, 0.95);
+    cover *= smoothstep(0.015, 0.16, dir.y);
+    // Lit tops pick up the sun, bases stay cool. The higher-frequency sample is
+    // a cheap stand-in for cloud self-shadowing.
+    float lit = smoothstep(0.25, 0.85, cloudFar.r);
+    vec3 cloudLight = mix(uCloudColor * vec3(0.62, 0.66, 0.73), uCloudColor * 1.12, lit);
+    cloudLight += uSunColor * pow(mu01, 5.0) * (0.20 + 0.45 * lit);
+    sky = mix(sky, cloudLight, cover * uCloudOpacity);
 
     // Sun: a broad aureole, a tight glow and the disc itself.
     sky += uSunColor * (pow(mu01, 14.0) * 0.05 + pow(mu01, 160.0) * 0.28 + pow(mu01, 2200.0) * 1.4);
@@ -179,7 +185,7 @@ function makeCloudNoise(size = 256) {
   return texture;
 }
 
-export function createSky() {
+export function createSky({ clouds = null } = {}) {
   const geometry = new THREE.SphereGeometry(7200, 32, 16);
   const uniforms = {
     uSunDir: { value: new THREE.Vector3(SUN_DIR.x, SUN_DIR.y, SUN_DIR.z) },
@@ -188,9 +194,10 @@ export function createSky() {
     uHazeSunColor: { value: new THREE.Color().setRGB(...SKY_HAZE_SUN_LINEAR) },
     uCloudColor: { value: new THREE.Color(0.80, 0.82, 0.86) },
     uHazeScale: { value: 3.6 },
-    uCloudOpacity: { value: 0.5 },
+    uCloudOpacity: { value: 0.92 },
     uTime: { value: 0 },
     uNoise: { value: makeCloudNoise() },
+    uClouds: { value: null },
   };
 
   const material = new THREE.ShaderMaterial({
@@ -202,6 +209,8 @@ export function createSky() {
     depthTest: false,
     fog: false,
   });
+
+  if (clouds) uniforms.uClouds.value = clouds;
 
   const mesh = new THREE.Mesh(geometry, material);
   mesh.name = 'Dawn sky';
