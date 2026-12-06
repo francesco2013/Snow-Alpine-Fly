@@ -53,7 +53,8 @@ SOURCE_BLEND=assets/_source/models/trees/pine_tree_01_1k.blend \
   /opt/blender/blender -b --python tools/blender/render_tree_sprites.py
 
 # 5. Higher-detail hero fir, boulders, and 2K village-kit retexture
-/opt/blender/blender -b --python tools/blender/make_hero_conifer.py
+SOURCE_BLEND=assets/_source/models/trees/fir_tree_01_1k.blend \
+  /opt/blender/blender -b --python tools/blender/make_hero_conifer.py
 /opt/blender/blender -b --python tools/blender/make_boulders.py
 /opt/blender/blender -b --python tools/blender/upgrade_village_kit.py
 ```
