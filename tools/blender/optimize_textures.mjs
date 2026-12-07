@@ -42,6 +42,7 @@ const macroJobs = [
   [path.join(root, 'assets/textures/terrain/rock_macro_4k.png'), 'terrain/rock_macro_4k.webp', { quality: 95, chromaSubsampling: '4:4:4' }],
   [path.join(root, 'assets/textures/terrain/snow_macro_4k_albedo.jpg'), 'terrain/snow_macro_albedo_2k.webp', { quality: 90 }, 2048],
   [path.join(root, 'assets/textures/sky/clouds_tile_4k.png'), 'sky/clouds_tile_4k.webp', { quality: 92, chromaSubsampling: '4:4:4' }],
+  [path.join(root, 'assets/textures/terrain/terrain_detail_2k.png'), 'terrain/terrain_detail_2k.webp', { lossless: true, effort: 6 }],
 ];
 
 let total = 0;

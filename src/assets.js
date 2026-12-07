@@ -26,6 +26,7 @@ const MACRO_SETS = {
   snow: 'textures/terrain/snow_macro_4k.webp',
   snowAlbedo: 'textures/terrain/snow_macro_albedo_2k.webp',
   rock: 'textures/terrain/rock_macro_4k.webp',
+  terrainDetail: 'textures/terrain/terrain_detail_2k.webp',
 };
 
 function textureUrl(kind, id, channel, resolution = '2k', ext = 'webp') {
@@ -136,6 +137,14 @@ export async function loadRuntimeAssets({ renderer, onProgress }) {
       renderer,
       key === 'snowAlbedo'
     );
+    if (key === 'terrainDetail') {
+      // One texel per 3 m; clamp at the edge and keep the texture's top row
+      // aligned with the terrain's minimum Z.
+      macro[key].wrapS = macro[key].wrapT = THREE.ClampToEdgeWrapping;
+      macro[key].flipY = false;
+      macro[key].anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      macro[key].needsUpdate = true;
+    }
   }));
   const clouds = await loadTexture(
     new THREE.TextureLoader(),

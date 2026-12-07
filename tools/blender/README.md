@@ -39,6 +39,9 @@ node tools/blender/optimize_textures.mjs
 # 2. Blender-authored macro relief (sastrugi, dunes, bedded gneiss)
 /opt/blender/blender -b --python tools/blender/make_macro_textures.py
 
+# 2b. 2K curvature/flow data map for smooth per-fragment snow edges
+node tools/terrain/bake_terrain_detail.mjs
+
 # 3. 4K tileable cloud field (altocumulus + cirrus, for sky and cloud shadows)
 /opt/blender/blender -b --python tools/blender/make_cloud_texture.py
 node tools/blender/optimize_textures.mjs
@@ -81,6 +84,7 @@ JS
 | `textures/terrain/snow_macro_4k.webp` | `make_macro_textures.py` | 420 m wind dunes and sastrugi normal, AO and roughness (packed RGBA) |
 | `textures/terrain/rock_macro_4k.webp` | `make_macro_textures.py` | 300 m bedded/cracked rock normal, AO and roughness |
 | `textures/terrain/snow_macro_albedo_2k.webp` | `make_macro_textures.py` | large-scale snow tint |
+| `textures/terrain/terrain_detail_2k.webp` | `tools/terrain/bake_terrain_detail.mjs` | 3 m curvature/flow data for the snow mask |
 | `textures/sky/clouds_tile_4k.webp` | `make_cloud_texture.py` | 4K cloud deck (R cumulus, G cirrus, B banks) used by the sky and by terrain cloud shadows |
 | `models/trees/sprites/trimmed/*.webp` | `render_tree_sprites.py` | 2K forest billboards (4K atlas) |
 | `models/trees/conifer_hero_hi.glb` | `make_hero_conifer.py` | 110k-triangle hero fir with 2,200 fine snow clumps |

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T23:20:09.930Z",
+ "generated": "2026-12-07T16:27:01.080Z",
  "source": "http://127.0.0.1:4174/",
  "files": [
   "basis/basis_transcoder.js",
@@ -50,6 +50,7 @@
   "textures/snow/snow_01/snow_01_roughness_2k.webp",
   "textures/terrain/rock_macro_4k.webp",
   "textures/terrain/snow_macro_4k.webp",
-  "textures/terrain/snow_macro_albedo_2k.webp"
+  "textures/terrain/snow_macro_albedo_2k.webp",
+  "textures/terrain/terrain_detail_2k.webp"
  ]
 }

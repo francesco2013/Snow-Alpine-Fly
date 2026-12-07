@@ -15,15 +15,12 @@ const vertexShader = /* glsl */ `
 
   attribute float aSun;
   attribute float aOcc;
-  attribute vec2 aCurv;
-  attribute float aFlow;
 
   varying vec3 vWorldPos;
   varying vec3 vNormal;
   varying float vSun;
   varying float vOcc;
-  varying vec2 vCurv;
-  varying float vFlow;
+  varying vec2 vTerrainUv;
 
   void main() {
     vec4 worldPosition = modelMatrix * vec4(position, 1.0);
@@ -31,8 +28,7 @@ const vertexShader = /* glsl */ `
     vNormal = normalize(mat3(modelMatrix) * normal);
     vSun = aSun;
     vOcc = aOcc;
-    vCurv = aCurv;
-    vFlow = aFlow;
+    vTerrainUv = uv;
     vec3 objectNormal = normal;
     vec3 transformedNormal = normalMatrix * objectNormal;
     #include <shadowmap_vertex>
@@ -75,6 +71,7 @@ const fragmentShader = /* glsl */ `
   uniform sampler2D uMacroRock;
   uniform sampler2D uMacroAlbedo;
   uniform sampler2D uClouds;
+  uniform sampler2D uTerrainDetail;
   uniform sampler2D uForestAlbedo;
   uniform sampler2D uDriftTex;
   uniform float uSnowScale;
@@ -92,8 +89,7 @@ const fragmentShader = /* glsl */ `
   varying vec3 vNormal;
   varying float vSun;
   varying float vOcc;
-  varying vec2 vCurv;
-  varying float vFlow;
+  varying vec2 vTerrainUv;
 
   const vec3 ROCK_LUMA = vec3(0.30, 0.55, 0.15);
 
@@ -247,16 +243,21 @@ const fragmentShader = /* glsl */ `
     // Snow holds on slopes up to about 50 degrees. Convex ribs and crests are
     // scoured by the wind, hollows and drainage lines collect the drift.
     float altitude = smoothstep(280.0, 780.0, wp.y);
-    float convex = vCurv.x;
-    float hollow = -vCurv.y;
-    float gully = smoothstep(0.30, 0.75, vFlow);
+    // Baked at 2048^2 (3 m/texel) from the real height function. This is the
+    // fix for the blocky snow edges that came from interpolating 7.5 m
+    // curvature across mesh triangles.
+    vec4 terrainData = texture2D(uTerrainDetail, vTerrainUv);
+    float convex = terrainData.r * 2.0 - 1.0;
+    float hollow = -(terrainData.g * 2.0 - 1.0);
+    float gully = smoothstep(0.30, 0.75, terrainData.b);
     float hold = Ng.y
       + (macro - 0.5) * 0.10
       + (mid - 0.5) * 0.12
-      - convex * 0.20 * smoothstep(120.0, 420.0, wp.y)
-      + hollow * 0.24
+      - convex * 0.115 * smoothstep(120.0, 420.0, wp.y)
+      + hollow * 0.20
       + gully * 0.14
-      + altitude * 0.03;
+      + altitude * 0.03
+      + 0.02;
     float steep = 1.0 - smoothstep(0.45, 0.75, Ng.y);
     // Bedding: snow settles on the ledges of bedded rock. The bands are
     // tilted, warped and broken up along their length, so they read as ledges
@@ -491,8 +492,8 @@ const fragmentShader = /* glsl */ `
       else if (uDebug < 2.5) dbg = ledge;
       else if (uDebug < 3.5) dbg = streak;
       else if (uDebug < 4.5) dbg = Ng.y;
-      else if (uDebug < 5.5) dbg = 0.5 + vCurv.x * 0.8;
-      else if (uDebug < 6.5) dbg = 0.5 - vCurv.y * 0.8;
+      else if (uDebug < 5.5) dbg = terrainData.r;
+      else if (uDebug < 6.5) dbg = terrainData.g;
       else if (uDebug < 7.5) dbg = vOcc;
       else dbg = vSun;
       color = pow(vec3(dbg), vec3(2.6));
@@ -521,123 +522,6 @@ function computeNormals(heights, n, step, normals) {
       normals[i3] = -dhdx * inv;
       normals[i3 + 1] = inv;
       normals[i3 + 2] = -dhdz * inv;
-    }
-  }
-}
-
-// Convexity at two scales, in units of rise over run: positive on ribs and
-// crests (wind-scoured), negative in hollows and couloirs (snow traps).
-function bakeCurvature(heights, n, step, out) {
-  const offsets = [1, 0, -1, 0, 0, 1, 0, -1, 1, 1, -1, -1, 1, -1, -1, 1];
-  const near = 2 * step;
-  const far = 6 * step;
-  for (let iz = 0; iz < n; iz++) {
-    for (let ix = 0; ix < n; ix++) {
-      let sumNear = 0;
-      let sumFar = 0;
-      for (let k = 0; k < 16; k += 2) {
-        const dx = offsets[k];
-        const dz = offsets[k + 1];
-        const xn = clamp(ix + dx * 2, 0, n - 1);
-        const zn = clamp(iz + dz * 2, 0, n - 1);
-        const xf = clamp(ix + dx * 6, 0, n - 1);
-        const zf = clamp(iz + dz * 6, 0, n - 1);
-        sumNear += heights[zn * n + xn];
-        sumFar += heights[zf * n + xf];
-      }
-      const i = iz * n + ix;
-      out[i * 2] = (heights[i] - sumNear / 8) / near;
-      out[i * 2 + 1] = (heights[i] - sumFar / 8) / far;
-    }
-  }
-
-  // The fine scale is only used to break up the snow edge, so take the
-  // single-cell chatter out of it.
-  const tmp = new Float32Array(n * n);
-  for (let i = 0; i < n * n; i++) tmp[i] = out[i * 2];
-  for (let iz = 0; iz < n; iz++) {
-    const zm = Math.max(0, iz - 1) * n;
-    const z0 = iz * n;
-    const zp = Math.min(n - 1, iz + 1) * n;
-    for (let ix = 0; ix < n; ix++) {
-      const xm = Math.max(0, ix - 1);
-      const xp = Math.min(n - 1, ix + 1);
-      out[(z0 + ix) * 2] = (
-        tmp[zm + xm] + tmp[zm + ix] + tmp[zm + xp] +
-        tmp[z0 + xm] + tmp[z0 + ix] * 2 + tmp[z0 + xp] +
-        tmp[zp + xm] + tmp[zp + ix] + tmp[zp + xp]
-      ) / 10;
-    }
-  }
-}
-
-// D8 drainage accumulation: how much ground drains through each cell. Cells
-// are visited from the top down with a bucket sort, so this stays linear.
-function bakeFlow(heights, n, out) {
-  const count = n * n;
-  let minH = Infinity;
-  let maxH = -Infinity;
-  for (let i = 0; i < count; i++) {
-    const h = heights[i];
-    if (h < minH) minH = h;
-    if (h > maxH) maxH = h;
-  }
-
-  const buckets = 4096;
-  const scale = (buckets - 1) / Math.max(maxH - minH, 1);
-  const bucket = new Uint16Array(count);
-  const start = new Uint32Array(buckets + 1);
-  for (let i = 0; i < count; i++) {
-    const b = ((maxH - heights[i]) * scale) | 0;
-    bucket[i] = b;
-    start[b + 1]++;
-  }
-  for (let b = 0; b < buckets; b++) start[b + 1] += start[b];
-  const cursor = start.slice(0, buckets);
-  const order = new Uint32Array(count);
-  for (let i = 0; i < count; i++) order[cursor[bucket[i]]++] = i;
-
-  const acc = new Float32Array(count).fill(1);
-  for (let k = 0; k < count; k++) {
-    const i = order[k];
-    const ix = i % n;
-    const iz = (i - ix) / n;
-    const h = heights[i];
-    let best = -1;
-    let bestDrop = 1e-5;
-    for (let dz = -1; dz <= 1; dz++) {
-      const z = iz + dz;
-      if (z < 0 || z >= n) continue;
-      for (let dx = -1; dx <= 1; dx++) {
-        if (dx === 0 && dz === 0) continue;
-        const x = ix + dx;
-        if (x < 0 || x >= n) continue;
-        const j = z * n + x;
-        const drop = (h - heights[j]) * (dx !== 0 && dz !== 0 ? 0.7071 : 1);
-        if (drop > bestDrop) {
-          bestDrop = drop;
-          best = j;
-        }
-      }
-    }
-    if (best >= 0) acc[best] += acc[i];
-  }
-
-  // Log-scaled and widened so drainage lines read as snow-filled gullies.
-  const tmp = new Float32Array(count);
-  for (let i = 0; i < count; i++) tmp[i] = Math.min(1, Math.log2(1 + acc[i]) / 12);
-  for (let iz = 0; iz < n; iz++) {
-    const zm = Math.max(0, iz - 1) * n;
-    const z0 = iz * n;
-    const zp = Math.min(n - 1, iz + 1) * n;
-    for (let ix = 0; ix < n; ix++) {
-      const xm = Math.max(0, ix - 1);
-      const xp = Math.min(n - 1, ix + 1);
-      out[z0 + ix] = (
-        tmp[zm + xm] + tmp[zm + ix] + tmp[zm + xp] +
-        tmp[z0 + xm] + tmp[z0 + ix] * 2 + tmp[z0 + xp] +
-        tmp[zp + xm] + tmp[zp + ix] + tmp[zp + xp]
-      ) / 10;
     }
   }
 }
@@ -862,8 +746,6 @@ export async function createTerrain({ onProgress = () => {}, maps } = {}) {
   const sampleHeight = createHeightFieldSampler(heights, n, size, TERRAIN_CENTER_Z);
   const sun = new Float32Array(count);
   const occ = new Float32Array(count);
-  const curvature = new Float32Array(count * 2);
-  const flow = new Float32Array(count);
 
   onProgress(0.58, 'Chasing the last light');
   await nextFrame();
@@ -875,16 +757,12 @@ export async function createTerrain({ onProgress = () => {}, maps } = {}) {
   onProgress(0.96, 'Tracing the snow gullies');
   await nextFrame();
 
-  bakeCurvature(heights, n, step, curvature);
-  bakeFlow(heights, n, flow);
 
   onProgress(0.98, 'Polishing the ice');
   await nextFrame();
 
   geometry.setAttribute('aSun', new THREE.BufferAttribute(sun, 1));
   geometry.setAttribute('aOcc', new THREE.BufferAttribute(occ, 1));
-  geometry.setAttribute('aCurv', new THREE.BufferAttribute(curvature, 2));
-  geometry.setAttribute('aFlow', new THREE.BufferAttribute(flow, 1));
 
   const uniforms = {
     uSunDir: { value: new THREE.Vector3(SUN_DIR.x, SUN_DIR.y, SUN_DIR.z) },
@@ -916,6 +794,7 @@ export async function createTerrain({ onProgress = () => {}, maps } = {}) {
     uMacroRock: { value: maps.macro.rock },
     uMacroAlbedo: { value: maps.macro.snowAlbedo },
     uClouds: { value: maps.sky.clouds },
+    uTerrainDetail: { value: maps.macro.terrainDetail },
     uForestAlbedo: { value: maps.forest.diffuse },
     uDriftTex: { value: makeDriftTexture() },
     uSnowScale: { value: 0.06 },

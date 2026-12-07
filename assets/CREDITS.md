@@ -74,6 +74,9 @@ flattened for runtime use.
 - `snow_macro_albedo_2k` — large-scale snow tint.
 - `clouds_tile_4k` — 4K tileable cloud deck (altocumulus, cirrus and bank
   mask) used by the sky shader and for terrain cloud shadows.
+- `terrain_detail_2k` — 3 m/texel curvature and drainage-flow data map baked
+  from the game's own height function (`tools/terrain/bake_terrain_detail.mjs`)
+  so the snow/rock mask is sampled per fragment instead of per mesh vertex.
 - `conifer_hero_hi.glb` — 110k-triangle hero fir decimated from Poly Haven Fir
   Tree 01 LOD1, with 2,200 Blender-authored snow clumps.
 - `rock_1/2/3.glb` — 32k-triangle displaced boulders with 2K PBR.
