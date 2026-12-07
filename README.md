@@ -1,5 +1,7 @@
 # ALPINE — A Winter Valley in Flight
 
+**Version 1.1.0** — see [CHANGELOG.md](CHANGELOG.md).
+
 A real-time Three.js film and free-flight FPV drone experience through a
 snowbound alpine valley: a chalet village, conifer forests, a frozen lake and
 river, ski-lift infrastructure and a high-peak backdrop.

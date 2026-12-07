@@ -1,6 +1,6 @@
 {
   "name": "alpine-cinematic-flight",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A cinematic, real-time Three.js drone flight through a Blender-authored alpine valley.",
   "scripts": {
     "dev": "node server.js",
