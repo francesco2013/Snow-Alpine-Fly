@@ -4,8 +4,8 @@
 //   node tools/terrain/bake_terrain_detail.mjs
 //
 // Output: assets/textures/terrain/terrain_detail_2k.png
-//   R = near convexity   (-0.35 .. 0.35 mapped to 0 .. 1)
-//   G = far curvature    (-0.35 .. 0.35 mapped to 0 .. 1)
+//   R = near convexity   (-1.0 .. 1.0 mapped to 0 .. 1)
+//   G = far curvature    (-1.0 .. 1.0 mapped to 0 .. 1)
 //   B = drainage flow    (0 .. 1)
 //   A = 255
 import fs from 'node:fs';
@@ -162,5 +162,6 @@ for (let i = 0; i < count; i++) {
 }
 
 const out = path.join(ROOT, 'assets/textures/terrain/terrain_detail_2k.png');
+fs.mkdirSync(path.dirname(out), { recursive: true });
 await sharp(rgba, { raw: { width: N, height: N, channels: 4 } }).png({ compressionLevel: 9 }).toFile(out);
 console.log(`wrote ${out} ${(fs.statSync(out).size / 1e6).toFixed(2)} MB in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
