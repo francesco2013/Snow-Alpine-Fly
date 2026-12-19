@@ -1,276 +1,209 @@
-# ALPINE — A Winter Valley in Flight
+<h1 align="center">ALPINE</h1>
 
-**Version 1.1.0** — see [CHANGELOG.md](CHANGELOG.md).
+<p align="center"><strong>Snow Alpine Fly &mdash; a real-time Three.js film and free-flight FPV drone experience through a snowbound alpine valley.</strong></p>
 
-A real-time Three.js film and free-flight FPV drone experience through a
-snowbound alpine valley: a chalet village, conifer forests, a frozen lake and
-river, ski-lift infrastructure and a high-peak backdrop.
+<p align="center">
+  <img src="docs/media/badge-threejs.svg" alt="Three.js r180" height="28">
+  &nbsp;
+  <img src="docs/media/badge-glsl.svg" alt="Custom GLSL" height="28">
+  &nbsp;
+  <img src="docs/media/badge-composer.svg" alt="EffectComposer" height="28">
+  &nbsp;
+  <img src="docs/media/badge-blender.svg" alt="Blender 5.2.5 assets" height="28">
+</p>
 
-![ALPINE winter valley](preview.png)
+<p align="center">
+  <a href="docs/media/hero-alpine-valley.png">
+    <img src="docs/media/hero-alpine-valley.png" alt="ALPINE cinematic view of a snow-covered village beneath high alpine peaks, with the film telemetry bar above and chapter timeline below." width="100%">
+  </a>
+</p>
 
-![ALPINE manual flight](preview-pilot.png)
+<p align="center">
+  <a href="docs/media/demo.mp4">
+    <img src="docs/media/demo.gif" alt="Animated flight: the ALPINE title card, then manual FPV flight, a pulled-back chase camera over the valley, and TURBO mode." width="800">
+  </a>
+</p>
+<p align="center"><em>Leave the cinematic for manual FPV, pull back to the chase camera, and push into TURBO &mdash; <a href="docs/media/demo.mp4">watch the 7-second MP4</a>.</em></p>
 
-![Before and after the 2026-12 quality pass](preview-compare.png)
+<p align="center">
+  <a href="#what-snow-alpine-fly-is">Overview</a> ·
+  <a href="#visual-gallery">Visual gallery</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#flying-the-drone">Flying</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-## Run it
+## What Snow Alpine Fly Is
 
-The app streams PBR textures, an HDRI and GLB models, so it must be served
-over HTTP (opening `dist/alpine.html` with `file://` cannot fetch the assets).
+ALPINE is two experiences in one browser tab. It opens as a 46-second real-time film: a smooth camera flight following the river from the frozen lake, low over the chalet village, and up along the forested ridge toward the high peaks. At any moment you can press **`F`** and take the controls of a free-flight FPV drone, with an altitude-hold system, three flight profiles, a chase camera, and a complete pilot HUD.
+
+The valley is a procedural, Blender-assisted world rather than a video backdrop. A 6.2 km terrain heightfield carries the snow, rock, and ice; roughly 210,000 trees build the forest; the village kit supplies about 240 building placements plus a stone church and ski lodges; and a frozen lake, partially frozen river, chairlift, funicular, pistes, traffic, deer, cattle, and birds keep the landscape alive. The film and the manual flight share the same world, lighting, and weather.
+
+Version 1.1.0 is the current release. See [CHANGELOG.md](CHANGELOG.md) for the asset and image-quality changes in this pass.
+
+### A valley built for the camera
+
+- **Landscape** — a 6.2 km, 832² heightfield with pyramidal peaks, arêtes, ridges, couloirs, and snow/rock separation driven by slope, curvature, and flow. 4K snow and rock maps, 2K curvature data, and 4K macro-relief add detail down to the lake edge.
+- **Forest and village** — spruce, larch, and pine cover the valley with a ragged tree line and avalanche chutes. The village has three detail levels, a stone church, three ski lodges, ploughed roads, snow banks, a market square, street lamps, fences, woodpiles, and chimney smoke.
+- **Lake and river** — a frozen lake shaded with baked drift, fracture, and depth maps, plus pressure ridges, exposed blue ice, snow patches, a jetty, a boathouse, and fishing huts. The partly frozen river has ice shelves built against the height field.
+- **Ski infrastructure and life** — a chairlift with towers, cables, and cabins; a funicular with two moving cars; groomed pistes, poles, netting, and snow cannons; moving and parked cars; deer, cattle, and circling birds.
+- **Sky and light** — an analytic clear-sky model, a 4K cloud deck projected over the valley as drifting cloud shadows, a sun disc and glow, and distance haze that meets the horizon. Snowfall particles exist but are off by default.
+- **Rendering** — real-time directional shadows up to 4096², MSAA, N8AO ambient occlusion, SMAA, ACES tone mapping, restrained bloom, and a film grade with a soft shoulder.
+
+### From film to pilot in one key
+
+The film is not a separate build and neither is the drone. `F` hands the current position to the flight model and swaps the film UI for the pilot HUD. **`C`** returns to autopilot; **`V`** switches between the stabilised FPV gimbal and a damped chase camera; **`X`** cycles **CINE**, **SPORT**, and **TURBO** profiles.
+
+The altitude control is a target tracker rather than raw thrust. **Terrain Follow** holds the selected height above the ground using a look-ahead ground profile, **ALT HOLD** tracks an absolute altitude with a minimum clearance floor, and the five-metre target steps, slider, wheel, Page Up/Page Down, and on-screen buttons all feed the same tracker. Auto-land works on snow, lake ice, and river ice.
+
+### A flight model that respects the terrain
+
+- **Three profiles** — CINE, SPORT, and TURBO top out at roughly 80, 190, and 330 km/h, with hold-to-boost on `Shift`.
+- **Jerk-limited response** — horizontal starts, stops, and turns, altitude corrections, and look angles are smoothed, so the FPV camera stays stable instead of fighting the airframe.
+- **Smart speed** — the drone never approaches terrain faster than it can clear at the selected height. On steep faces it slows down, the HUD reports `SPEED LIMITED`, and the terrain-follow reference rounds crests ahead instead of chasing them.
+- **Height-aware terrain following** — the ground reference is a weighted mean over the next 1.5 s of flight. The soft clearance floor replaces an old hard clamp; if contact still happens, the drone slides along the surface. Over cliffs the drone slows down and can sit above its selected AGL for a few seconds.
+- **Return to home** — `G` climbs before crossing ridges and flies back to the village home point. Press `G` again to abort.
+- **Pause and replay** — `Space` pauses, `R` replays the film while in cinematic mode, and `H` toggles the whole interface for clean recording.
+
+### Touch and HUD
+
+On touch screens the pilot HUD adds a movement stick, a look pad, altitude up/down buttons, boost, view, flight-mode, return-to-home, pause, and autopilot controls. The compass and minimap redraw at 20 Hz rather than every frame; the altitude panel and flight readouts use the same instruments as the desktop HUD.
+
+## Visual Gallery
+
+| The title card | The village in flight |
+| :---: | :---: |
+| [![ALPINE title card](docs/media/title-valley.png)](docs/media/title-valley.png) | [![The village from the film](docs/media/hero-alpine-valley.png)](docs/media/hero-alpine-valley.png) |
+| **Frozen Lake, Chapter I.** The 46-second film opens over the lake with a title card, chapter marker, timeline, and live altitude and heading telemetry. | **The village, Chapter II.** The cinematic route drops toward the chalet village and the peaks beyond it. The camera is the only pilot on board until you press `F`. |
+
+| Pilot control | The chase camera |
+| :---: | :---: |
+| [![Manual FPV flight with the pilot HUD](docs/media/pilot-fpv-hud.png)](docs/media/pilot-fpv-hud.png) | [![Chase camera over the valley](docs/media/chase-lake.png)](docs/media/chase-lake.png) |
+| **The HUD at work.** A low FPV pass over the market square with the altitude target at 32 m AGL, the compass, terrain minimap, flight profile, and contextual autopilot controls. | **Pull back and fly the machine.** The chase view frames the drone over the river and village while the altitude panel tracks 70 m AGL. |
+
+## Quick Start
+
+**Prerequisites**
+
+- **Node.js and npm** (the project was built and served with Node.js 24 during this documentation pass)
+- A **WebGL 2 capable browser**; hardware-accelerated graphics are strongly recommended for the 4K maps, 4096² shadows, and large tree counts
+- No external services and no API keys
+
+The app streams PBR textures, an HDRI, and GLB models over HTTP, so it must be served by the included Node server. Opening `dist/alpine.html` directly with `file://` cannot fetch those assets.
 
 ```bash
+# from the project root
 npm install
+npm run build          # writes dist/alpine.html and copies 50 runtime assets
+node dist/serve.mjs    # or: npm run serve:dist
+# → open http://127.0.0.1:4173/alpine.html
+```
+
+If port 4173 is already in use:
+
+```bash
+PORT=4174 node dist/serve.mjs
+# → open http://127.0.0.1:4174/alpine.html
+```
+
+For development, serve the source tree directly:
+
+```bash
+npm run dev
+# → open http://127.0.0.1:4173/
+```
+
+`dist/` is a complete runnable bundle. In 1.1.0, `npm run build` reports an inlined `dist/alpine.html` of 1.44 MB and 50 copied runtime assets totalling about 110.5 MB. The local server gzips text assets and caches the binary assets for a day.
+
+**Checks**
+
+There is no `npm test` script. The project ships development harnesses in `.tools/scripts/`: `sim-pilot.mjs` (flight dynamics over the real heightfield), `capture.mjs` and `probe.mjs` (headless screenshots and in-page measurements), and `asset-manifest.mjs`. The stills and demo under `docs/media/` were captured from the production build with Chromium at 1440×900 CSS pixels and ANGLE/Vulkan rendering.
+
+## Flying the Drone
+
+| Action | Control |
+| --- | --- |
+| Take manual control from the film | `F`, or **Fly Manually** |
+| Forward, back, strafe | `W` `A` `S` `D` or arrow keys |
+| Boost | hold `Shift` |
+| Climb / descend | hold `Q` / `E` |
+| Target altitude step | mouse wheel, `PageUp` / `PageDown`, or the ▲ / ▼ buttons (5 m per step) |
+| Absolute target | drag the altitude slider thumb (5–250 m above ground) |
+| Terrain Follow / ALT HOLD | `T`, or the mode button in the altitude panel |
+| Auto-land / take off | `L`, or **Land · L** |
+| Look and steer | click the view to capture the pointer, then mouse; `Esc` releases. Drag-to-look also works without pointer lock |
+| FPV / chase camera | `V` |
+| Flight profile | `X` cycles CINE / SPORT / TURBO |
+| Return to home | `G`; press again to abort |
+| Back to autopilot | `C` |
+| Pause / resume | `Space` |
+| Replay the film | `R` (cinematic mode) |
+| Hide / show the interface | `H` |
+
+On touch screens, use the move stick and look pad, plus the altitude, boost, view, flight-mode, return-to-home, pause, and autopilot buttons in the pilot HUD.
+
+### Reading the altitude panel
+
+- **NOW** is the current height: above ground in Terrain Follow, above sea level in ALT HOLD.
+- **TARGET** is the selected height. The marker on the track shows the current height; the thumb is the target.
+- **Mode** is `TERRAIN FOLLOW` or `ALT HOLD`, paired with a state such as `HOLDING`, `CLIMBING`, `DESCENDING`, `MIN CLEARANCE`, `LANDING`, `LANDED`, or `SPEED LIMITED`.
+- **Terrain Follow** uses the weighted ground profile ahead, holds the chosen height within a band, and starts climbing before a ridge arrives. It will not fly into terrain faster than it can climb, follow down, or absorb bumps.
+- **ALT HOLD** tracks an absolute altitude but rides up over rising ground at the minimum clearance and settles back afterwards.
+- **Auto-land** descends at a rate proportional to height, brakes near the ground, and touches down on snow, lake ice, or river ice. Press `L` again to take off.
+- **Target steps** move the altitude target by 5 m and brake into it; the altitude slider spans 5–250 m above ground.
+
+## Architecture
+
+```text
 npm run build
-node dist/serve.mjs
-# open http://127.0.0.1:4173/alpine.html
+   │  esbuild bundles src/main.js, vendors, styles and local fonts
+   ▼
+dist/alpine.html + 50 runtime assets
+   │  node dist/serve.mjs
+   ▼
+browser
+   ├── Film:  src/flight.js ── 46 s camera path · chapters · home point
+   ├── Pilot: src/pilot.js · src/drone.js · src/nav-hud.js ── flight · altitude · HUD
+   ├── World: terrain · mountains · sky · forest · village · lake · ski · life
+   └── Look:  N8AO · SMAA · bloom · ACES · film grade
 ```
 
-If port 4173 is already in use, run `PORT=4174 node dist/serve.mjs` and open
-<http://127.0.0.1:4174/alpine.html>. For development use `npm run dev` and open
-<http://127.0.0.1:4173/>.
-
-The film runs for 46 seconds, following the river from the frozen lake, low over
-the village, then climbing along the forested ridge toward the high peaks. You
-can take control at any moment.
-
-## Flying the drone
-
-- **`F`** — take manual control from the cinematic flight.
-- **`W A S D`** — forward / strafe (arrow keys also work).
-- **`Q` / `E`** — descend / climb: hold to move the target height continuously.
-- **Mouse wheel**, **PageUp / PageDown**, the **▲ / ▼ buttons** — change the
-  target height by 5 m per step (a held PageUp/PageDown repeats steadily).
-- **Altitude slider** — drag the thumb on the altitude panel to pick a height
-  from 5 to 250 m above ground.
-- **`T`** — switch between terrain following (**TERRAIN FOLLOW**) and absolute
-  altitude (**ALT HOLD**).
-- **`L`** — auto-land; press `L` again (or any altitude control) to take off.
-- **`Shift`** — boost.
-- **Mouse** — click the view to capture the pointer, then look/steer. `Esc`
-  releases the pointer (drag-to-look also works).
-- **`V`** — switch between FPV and a cinematic chase camera.
-- **`X`** — cycle flight profiles: **CINE / SPORT / TURBO**.
-- **`G`** — return to home; press `G` again to abort.
-- **`C`** — return to autopilot.
-- **`Space`** — pause / resume. **`R`** — replay. **`H`** — hide the interface.
-
-On touch screens the pilot HUD provides a move stick, a look pad, altitude
-buttons, boost, view, flight-mode, return-to-home, pause and autopilot controls.
-
-### Vertical control
-
-Altitude is held by a target, not by raw thrust. The altitude panel on the
-right shows everything at a glance:
-
-- **NOW** — the current height (above ground, or above sea level in ALT HOLD).
-- **TARGET** — the selected height. The marker on the track is the current
-  height, the thumb is the target.
-- **Mode** — `TERRAIN FOLLOW` or `ALT HOLD`, plus the state: `HOLDING`,
-  `CLIMBING`, `DESCENDING`, `MIN CLEARANCE`, `LANDING`, `LANDED`, and
-  `SPEED LIMITED` when the drone is slowing down to hold its height.
-
-How it behaves:
-
-- **Terrain follow** holds the selected height above the ground. The reference
-  is a weighted mean of the ground along the next 1.5 s of flight, so the drone
-  starts over a ridge before it arrives and rounds crests instead of chasing
-  them. Small bumps are flown through; the height error is kept within a band
-  of about a quarter of the selected height.
-- **Smart speed.** The drone never approaches terrain faster than it can climb
-  over it, follow it down, or absorb its bumps at the selected height. On a
-  steep face it slows down (down to about 12 % of cruise speed) and the HUD
-  says `SPEED LIMITED`.
-- **Clearance floor.** A soft floor keeps at least a few metres above the
-  ground and looks 2 s ahead. It pushes smoothly; the old hard stop at 7.5 m
-  is gone.
-- **ALT HOLD** keeps an absolute altitude, but rides up over rising ground at
-  a minimum clearance of 6 m and settles back afterwards.
-- **Steps.** Wheel, keys and buttons change the target in 5 m steps; the drone
-  then glides to it along a braking curve, without overshoot.
-- **Auto-land** descends at a rate proportional to height (capped by the
-  flight profile), brakes to walking pace near the ground and touches down at
-  about 0.3 m/s. Landing works on snow, on the lake ice and on the river.
-- The lake ice and the river are part of the "ground": the drone cannot sink
-  through them.
-
-## Smooth flight
-
-The camera shake that was added in `src/pilot.js` is removed. The FPV camera is
-now a fully stabilised gimbal: no time-based shake, no roll coupling from the
-airframe, no vertical lag, and the field of view changes slowly with speed.
-The chase camera follows on a damped path with no roll.
-
-The remaining sources of jitter were in the flight model and are fixed:
-
-- the hard terrain clamp (which produced vertical acceleration spikes of
-  hundreds of m/s²) is replaced by the soft clearance floor and, as a last
-  resort, sliding along the surface;
-- altitude corrections are jerk-limited, and the reference itself may not ask
-  for more acceleration than the drone has;
-- horizontal starts, stops and turns are jerk-limited too;
-- look angles use a critically damped filter, so the angular velocity is
-  continuous (the yaw rate is read from the filter, not from a finite
-  difference);
-- return-to-home no longer spins the drone when it passes over the home point.
-
-Measured with the flight-dynamics harness (`.tools/scripts/sim-pilot.mjs`,
-60 Hz steps over the real heightfield, FPV camera, sport profile):
-
-| Flight | Camera vertical acceleration, rms / max (m/s²) | Height error, rms / max (m) |
+| Layer | Where it lives | Responsibility |
 | --- | --- | --- |
-| Terrain follow, 30 m, up the valley | 2.6 / 12.6 → **3.0 / 4.7** | 3.0 / 21.4 → **2.0 / 6.8** |
-| Terrain follow, 8 m, up the valley | 9.4 / 198 → **6.7 / 24** | 0.9 / 4.4 → 3.7 / 18.0 |
-| Terrain follow, 30 m, into the valley wall | 39.7 / 715 → **11.7 / 24** | 20.4 / 22.5 → 14.2 / 31.9 |
-| ALT HOLD into the valley wall | 41.6 / 1219 → **7.4 / 24** | — |
-| Slider jump 30 → 80 → 10 m | 6.1 / 21.0 → **5.6 / 9.1** | 2.4 m off after 6 s → **0.4 m** |
-| Six wheel steps | 12.0 / 33.3 → **7.0 / 8.8** | — |
-| Uneven frame times (8–33 ms) | 8.9 / 91.6 → **3.2 / 7.1** | — |
-| Camera angular acceleration | 0.18 / 0.34 rad/s² → **0** | — |
+| Entry and loop | `src/main.js` | WebGL renderer, progressive loading, state machine, film/autopilot/manual switching, input and interface binding |
+| Cinematic | `src/flight.js`, `src/valley-config.js` | 46-second camera and look path, chapters, home point, waypoints, and valley geography |
+| Pilot and instruments | `src/pilot.js`, `src/drone.js`, `src/nav-hud.js` | Flight model, altitude tracker, landing and return-to-home, FPV/chase cameras, drone model, compass, minimap, and HUD |
+| Terrain, forest, and sky | `src/terrain.js`, `src/mountains.js`, `src/backdrop.js`, `src/forest.js`, `src/near-trees.js`, `src/canopy.js`, `src/sky.js`, `src/atmosphere.js` | Heightfield and terrain shaders, distant ranges, tree fields and hero conifers, canopy shadows, sky, clouds, birds, and snow particles |
+| Village, water, and life | `src/village.js`, `src/village-kit.js`, `src/buildings.js`, `src/building-textures.js`, `src/lake-ice.js`, `src/lake-shore.js`, `src/water.js`, `src/ski.js`, `src/traffic.js`, `src/wildlife.js`, `src/props.js`, `src/cliffs.js` | Chalets and lodges, church, roads, lake and river, ski infrastructure, cars, animals, cliffs, and snow drifts |
+| Rendering and assets | `src/assets.js`, `src/grade.js`, `vendor/`, `assets/runtime-manifest.json` | Runtime asset loading and compression, KTX2/Basis support, post-processing, and the 50-file runtime manifest |
+| Build and serve | `build.mjs`, `server.js`, `dist/serve.mjs` | esbuild bundle, inlined page and fonts, runtime-asset copy, and the two static servers |
+| Authoring | `tools/blender/`, `tools/terrain/`, `.tools/scripts/` | GPU Blender assets, terrain bakes, texture optimization, flight harness, and capture/probe tooling |
 
-The peaks are what a viewer feels as vibration: the worst frame is now bounded
-by the drone's own acceleration limit (24 m/s² in sport, used only for
-clearance), instead of by collisions with the terrain clamp. Auto-land, which
-previously stopped at the 7.5 m clamp and never landed, now lands in 13.5 s
-from 60 m at 0.27 m/s.
+| Technology | Role |
+| --- | --- |
+| Three.js r180 | WebGL scene, custom GLSL, `EffectComposer`, post-processing passes |
+| Custom GLSL | Terrain snow/rock shaders, water and ice, sky, clouds, and atmospheric effects |
+| esbuild | Production bundle and inline page generation |
+| Blender 5.2.5 (Cycles) | Tree-sprite, hero-conifer, boulder, cloud, macro-relief, and village-kit asset authoring (`tools/blender/`) |
+| Node.js | Build orchestration, dev server, and the production static preview server |
+| N8AO, SMAA, bloom, ACES | Ambient occlusion, anti-aliasing, restrained bloom, and filmic tone mapping |
 
-## What is inside
+### Build and assets
 
-- **Landscape:** a 6.2 km, 832² heightfield with pyramidal peaks, arêtes,
-  radial ribs, couloirs, cirques and tilted bedding terraces. The terrain
-  shader splits snow from rock by slope, curvature and drainage, adds
-  biplanar 4K snow/rock scans with a distance LOD, and layers Blender-authored
-  4K macro relief (420 m sastrugi/dunes and 300 m bedded gneiss) over the
-  whole massif. A 2K curvature/flow map, baked at 3 m per texel from the height
-  function, drives the snow mask per fragment so its edges no longer follow the
-  832² mesh triangles. A polar far-field mesh with real relief closes the
-  horizon.
-- **Forest:** about 210,000 trees (spruce, larch, pine) on a jittered grid with
-  a slope limit, a ragged tree line and avalanche chutes. One 4K atlas and one
-  shader for all billboards, built from 2K Cycles renders of the original
-  Poly Haven trees, with cone lighting, distance LOD and far fade into a
-  canopy painted on the terrain. 110k-triangle hero firs near the village
-  switch to the same high-resolution impostors beyond 70 m. A baked canopy
-  map gives the snow its tree shadows.
-- **Village:** 239 buildings from a Blender-authored kit with three detail
-  levels and 2K albedo/normal maps, a stone church and three ski lodges. Ploughed roads with wheel
-  tracks, snow banks, driveways, trodden paths, shovelled heaps, a market
-  square with a fountain, stalls and a Christmas tree, street lamps, fences,
-  woodpiles and chimney smoke.
-- **Bridges and water:** a frozen lake shaded from baked drift, fracture and
-  depth maps, with pressure ridges, snow patches and reflections; a partly
-  frozen river with ice shelves; snow banks generated against the height
-  field; a jetty, a boathouse and fishing huts.
-- **Rock:** generated cliff bands and boulder fields that use the terrain's
-  grey rock recipe with snow on the ledges, plus three 32k-triangle displaced
-  boulders with 2K PBR maps.
-- **Ski infrastructure:** chairlift with towers, cables and cabins; a
-  funicular with two moving cars; groomed pistes with corduroy, poles, netting
-  and snow cannons.
-- **Life:** moving and parked cars, red deer in the meadows and cattle by the
-  farm, and circling birds.
-- **Sky and light:** an analytic clear-sky model fitted to photographic
-  targets, a Blender-authored 4K cloud deck (altocumulus and cirrus) with
-  sun-side shading, a sun disc and glow, and distance haze that matches the
-  horizon. The same cloud field is projected on the terrain as drifting cloud
-  shadows. The snowfall particles are off by default.
-- **Rendering:** 4096² real-time directional shadows, MSAA, N8AO ambient
-  occlusion, SMAA, ACES, restrained bloom and a film grade with a soft
-  shoulder.
-- **Flight model:** acceleration-limited thrust with momentum, banking, three
-  profiles topping out at roughly **80 / 190 / 330 km/h**, airspace and
-  ceiling limits that ease in rather than stop the drone, and return-to-home
-  that climbs before crossing ridges.
+`npm run build` runs `build.mjs`: it bundles the application with esbuild, inlines JS, CSS, and local fonts into `dist/alpine.html`, and copies the 50 runtime assets listed in `assets/runtime-manifest.json`. The `assets/` source tree also holds the original downloaded archives and Blender sources; only the runtime set is tracked. Attribution for the source material is in [assets/CREDITS.md](assets/CREDITS.md). The Blender pipeline is documented in [tools/blender/README.md](tools/blender/README.md).
 
-## Performance
+The terrain shader splits snow from rock by slope, curvature, and drainage, then adds 4K albedo/normal detail, a 2K curvature/flow data map baked at 3 m per texel, and 4K macro-relief. The forest draws around 210,000 sprites through one 4K atlas and one shader, switching hero firs to high-resolution impostors beyond 70 m; a baked canopy map supplies tree shadows on the snow. The sky, cloud shadows, and terrain detail are separate layers, so those effects do not multiply draw calls per tree or building.
 
-Measured in headless Chromium on the RTX 3080 (ANGLE/Vulkan) at 1600 × 1000,
-and with SwiftShader for the geometry counts. The 2026-12 quality pass raises
-the asset resolution, so the counts are higher than the previous build.
+## Good to Know
 
-| | Previous build | This build |
-| --- | --- | --- |
-| Frame rate (RTX 3080, 1600 × 1000) | not measured | **60 fps** (vsync-capped) |
-| Load time (RTX 3080) | — | about 11 s |
-| Triangles per frame | 1.3 M (ridge) to 3.6 M (forest edge) | 2.5 M (village) to 7.3 M (dense forest) |
-| Draw calls per frame | 117 (ridge) to 566 (lake) | 120 (ridge) to about 500 (forest edge) |
-| Textures uploaded | 103 | 106 |
-| `dist/` size | 100 MB | 113 MB |
+- **Serve it over HTTP.** The page streams an HDRI, PBR textures, GLBs, and fonts. `file://` cannot load those assets; use `dist/serve.mjs` or `npm run dev`.
+- **First load is heavy.** The build is about 113 MB on disk and uploads a large set of 4K and 2K textures plus high-poly models. Shader compilation happens before the loader lifts, and the renderer can automatically lower its internal pixel ratio if frame time rises. Frame rate still depends on GPU, display size, and browser.
+- **The film is not the only mode.** Leaving the film does not restart the world. Pressing `F` at any point hands the current position to the pilot; pressing `C` returns to autopilot and the film path.
+- **Pointer lock is convenience, not a requirement.** If the browser refuses pointer lock, drag-to-look and the touch look pad still steer the camera. Free the pointer with `Esc`.
+- **Static world, no persistence.** There are no accounts, no telemetry, no API calls, and no saved state. The page needs no database or server-side configuration; the included server only serves files.
+- **Assets are attributed.** Third-party source textures and models are listed in [assets/CREDITS.md](assets/CREDITS.md); the reference photographs that informed the look are not used as runtime assets.
+- **Known visual limits.** Mid-distance trees are alpha-cutout sprites and read flatter than the hero firs; snow-patch distribution is curvature-driven and can look stylised on the largest faces; cloud shadows are one drifting 2D field and do not exactly match the cloud deck's shape; the lake is mostly wind-packed snow with blue ice concentrated at edges and fractures; pressure ridges are flat at very close range and the river water is plain. The village ground is smooth below about 3 m.
+- **A note on flight limits.** Over cliffs the drone slows down because terrain follow cannot track the ground down at full speed; height above ground can exceed the selected value for a few seconds. Return-to-home climbs before crossing ridges instead of cutting through them.
 
-- The extra triangles are deliberate: the terrain mesh is 832² instead of 576²,
-  the near pines are 110k triangles each, the boulders are 32k each, and the
-  2K tree sprites give the forest a denser silhouette. The hero firs still
-  swap to the shared billboard impostor at 70 m, and their regional chunks are
-  frustum-culled by both cameras.
-- Textures now include 4K snow/rock albedo and normal maps, 4K ice colour and
-  normal, a 4K cloud field and two 4K macro-relief maps. Albedo and normal are
-  WebP; roughness/AO are 2K because they carry very little high-frequency
-  information.
-- The sky, the cloud shadows and the terrain detail are separate layers, so
-  the visual upgrade does not need extra draw calls per tree or per building.
-- `dist/` ships only the 50 files the page requests
-  (`assets/runtime-manifest.json`, regenerated by
-  `node .tools/scripts/asset-manifest.mjs`). The server gzips the page and
-  caches assets for a day.
-- The compass and minimap redraw at 20 Hz instead of every frame.
-
-## Build
-
-```bash
-npm install
-npm run build   # inlines JS/CSS/fonts into dist/alpine.html and copies the runtime assets
-node dist/serve.mjs
-```
-
-`dist/` is a complete runnable bundle (about 113 MB). The source `assets/`
-tree also contains the original downloaded archives and Blender sources used
-to produce the runtime assets; see [assets/CREDITS.md](assets/CREDITS.md) for
-attribution. The reference photos that guided the look were not used as
-assets.
-
-Development tools live in `.tools/scripts/`: `sim-pilot.mjs` (flight-dynamics
-harness), `capture.mjs` and `probe.mjs` (headless screenshots and in-page
-measurements), `asset-manifest.mjs`. `capture.mjs` accepts `GPU=1` to use the
-real GPU instead of SwiftShader.
-
-## Asset pipeline
-
-The 2026-12 quality pass is reproducible from `tools/blender/`:
-
-- `make_macro_textures.py` authors the 4K snow and rock relief maps.
-- `tools/terrain/bake_terrain_detail.mjs` bakes the 2K curvature/flow data map
-  from the height function.
-- `make_cloud_texture.py` authors the 4K cloud deck.
-- `render_tree_sprites.py` renders the 2K tree sprites with Cycles on the GPU.
-- `make_hero_pine.py`, `make_boulders.py` and `upgrade_village_kit.py` build the
-  higher-detail GLBs.
-- `fetch_sources.py` and `optimize_textures.mjs` fetch the CC0 maps and encode
-  the runtime WebP set.
-
-See [tools/blender/README.md](tools/blender/README.md) for the exact commands,
-outputs and licences. Every Cycles render asserts an OptiX/CUDA device before
-starting; the RTX 3080 build reported 97 % GPU utilisation at 259 W during the
-512-sample validation render.
-
-Technology: Three.js r180, custom GLSL, EffectComposer, esbuild, Blender 5.2.5
-LTS (Cycles/OptiX).
-
-## Known limits
-
-- Frame rate was measured at 1600 × 1000 on an RTX 3080 through ANGLE/Vulkan.
-  It is vsync-capped at 60 fps, so the headroom above 60 fps is unknown. The
-  higher-detail build has roughly twice the triangles of the previous one.
-- Tree billboards are still alpha-cutout. They are now 2K sprites in a 4K
-  atlas, but at mid distance they read flatter than the 3D hero firs.
-- The snow/rock boundary is now smooth (the 2K curvature/flow map removed the
-  mesh-triangle stair-steps), but the distribution of snow patches is still
-  driven by a curvature field and can look stylized on the largest faces.
-  Bedding stripes remain visible at high altitude; the shaded east wall is
-  dark and the summits are still slightly pointed.
-- Cloud shadows are one drifting 2D field, so they do not exactly match the
-  shape or timing of the cloud deck overhead.
-- The lake is mostly wind-packed snow; bare blue ice is exposed mainly at the
-  edges, fractures and pressure ridges. Pressure ridges are flat at very close
-  range and the river water is plain.
-- The village ground is smooth below about 3 m.
-- Over cliffs the drone cannot follow the ground down at full speed; it slows
-  down, and the height above ground can exceed the selected one for a few
-  seconds.
+<p align="center"><em>ALPINE &mdash; a winter valley in flight, from the film to the controls.</em></p>
